@@ -1,0 +1,1972 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WOODWORK PRO</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#b5651d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WOODWORK PRO">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f4f1ec;--c:#fff;--t:#2b2118;--m:#7a6a5a;--a:#b5651d;--b:#e6dfd5}
+[data-t=dark]{--bg:#17130f;--c:#221c16;--t:#f1e8dc;--m:#a39382;--a:#e08a3c;--b:#34291f}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+#side{position:fixed;inset:0 auto 0 0;width:220px;background:var(--c);border-right:1px solid var(--b);padding:16px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+#side h1{font-size:18px;color:var(--a);margin:0 0 12px}
+#side a{padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--m);white-space:nowrap;flex-shrink:0}
+#side a.on,#side a:hover{background:var(--bg);color:var(--a)}
+.side-top{display:flex;flex-direction:column;gap:8px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--b);color:var(--m);font-size:13px}
+.side-top .u-info{word-break:break-word}
+.side-top .u-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#main{margin-left:220px;padding:20px;max-width:1100px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}.grid .card{margin:0}.grid b{display:block;font-size:20px;margin-top:6px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:flex;flex-direction:column;gap:4px;color:var(--m);font-size:13px}
+input,select{padding:10px 11px;border:1px solid var(--b);border-radius:9px;background:var(--bg);color:var(--t);font:inherit}
+.pw-wrap{display:flex;gap:8px;align-items:center}.pw-wrap input{flex:1;min-width:120px}
+.pw-eye{padding:10px 12px;border:1px solid var(--b);border-radius:9px;background:var(--bg);color:var(--t);cursor:pointer;font:inherit;line-height:1}
+.btn,.btn2{padding:10px 16px;border:0;border-radius:9px;background:var(--a);color:#fff;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap;flex-shrink:0}.btn2{background:var(--b);color:var(--t)}
+.side-top .btn2{padding:6px 10px;font-size:13px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--b);white-space:nowrap}th{color:var(--m);font-size:13px}
+.chk{display:flex;gap:8px;flex-wrap:wrap}.chk label{flex-direction:row;align-items:center;background:var(--bg);padding:8px 12px;border-radius:8px;color:var(--t);cursor:pointer}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9;padding:14px}.ov .card{width:min(420px,94vw);margin:0;max-height:92vh;overflow-y:auto}.ov .modal-lg{width:min(760px,96vw);max-height:90vh;overflow-y:auto}.err{color:#d33}dialog{background:var(--c);color:var(--t);border:1px solid var(--b);border-radius:12px;padding:16px;width:min(360px,92vw)}dialog label{margin-bottom:10px}dialog::backdrop{background:#0008}
+
+.badge-kind{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--bg);border:1px solid var(--b);color:var(--t)}
+.badge-kind.yon{border-color:var(--a);color:var(--a);background:color-mix(in srgb,var(--a) 10%,var(--bg))}
+
+/* Yonlanma ishchi paneli */
+.yon-box{border:1px solid var(--b);border-radius:12px;background:var(--bg);padding:12px;margin:12px 0}
+.yon-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.yon-ratio-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+
+/* Ishchi qo'shish oynasi */
+.wk-form-box{max-width:540px;display:flex;flex-direction:column;gap:12px}
+.wk-sec-title{font-size:14px;font-weight:700;color:var(--t);margin:0 0 2px}
+.wk-field{display:flex;flex-direction:column;gap:4px}
+.wk-input{width:100%;padding:13px 14px;border:1px solid var(--b);border-radius:10px;background:var(--bg);color:var(--t);font:inherit;font-size:15px;transition:.15s}
+.wk-input:focus{outline:none;border-color:#2b78c5;box-shadow:0 0 0 2px color-mix(in srgb,#2b78c5 18%,transparent)}
+.wk-input:disabled{opacity:.55;cursor:not-allowed}
+.wk-check-row{display:flex;flex-direction:row;align-items:center;gap:12px;padding:4px 2px;cursor:pointer;color:var(--t);font-size:15px;user-select:none}
+.wk-check-row input[type=checkbox]{width:20px;height:20px;accent-color:#d9534f;cursor:pointer;margin:0;flex-shrink:0}
+.wk-dob-wrap{position:relative;border:1.5px solid #2b78c5;border-radius:10px;padding:12px 38px 12px 14px;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.wk-dob-wrap.unset{color:var(--m)}
+.wk-dob-wrap.set{color:var(--t);font-weight:600}
+.wk-dob-lbl{position:absolute;top:-9px;left:12px;background:var(--c);padding:0 6px;font-size:12px;color:#5ca3e8;font-weight:500}
+.wk-dob-arr{color:var(--m);font-size:14px;line-height:1}
+
+/* Tug'ilgan sana aylantirgich */
+.dob-ov{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.dob-card{width:min(360px,94vw);background:#25272b;color:#f1f3f4;border-radius:18px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.dob-title{font-size:18px;font-weight:500;margin:0 0 18px;color:#fff}
+.dob-wheels{position:relative;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;height:156px;align-items:center;margin-bottom:14px;overflow:hidden}
+.dob-sel-bar{pointer-events:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px;border-top:1px solid rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.32)}
+.dob-col{height:156px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;text-align:center;position:relative;z-index:2}
+.dob-col::-webkit-scrollbar{display:none}
+.dob-pad{height:56px}
+.dob-opt{height:44px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;cursor:pointer;font-size:16px;color:#9aa0a6;transition:.12s;user-select:none}
+.dob-opt.active{color:#fff;font-size:18px;font-weight:600}
+.dob-actions{display:flex;justify-content:flex-end;gap:22px;padding-top:4px}
+.dob-btn{background:none;border:0;color:#8ab4f8;font:inherit;font-size:15px;font-weight:500;padding:8px 6px;cursor:pointer;border-radius:8px}
+.dob-btn:hover{background:rgba(138,180,248,.1)}
+
+/* Kirish oynasi */
+#login{max-width:440px;margin:28px auto;padding:20px;border-radius:16px}
+.login-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.login-brand h1{color:var(--a);margin:0;font-size:22px;letter-spacing:.3px}
+.login-sub{font-size:12px;color:var(--m);background:var(--bg);border:1px solid var(--b);padding:4px 9px;border-radius:999px;font-weight:600}
+.login-field{margin-bottom:12px}
+.login-actions{display:flex;gap:10px;margin-top:4px;margin-bottom:12px}
+.login-actions .btn{flex:1}
+
+.copy-box{background:var(--bg);border:1px solid var(--b);border-radius:8px;padding:10px 12px;margin:10px 0;font-family:monospace;font-size:15px;user-select:all;word-break:break-all}
+.wk-link{color:var(--a);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--b);font-size:13px}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--b);color:var(--a);font-size:12px;font-weight:600;margin-bottom:8px}
+.notice-card{border-color:var(--a);background:color-mix(in srgb,var(--a) 7%,var(--c))}
+
+.role-box{border:1px solid var(--b);border-radius:12px;background:var(--bg);padding:10px;margin-bottom:12px}
+.role-title{font-size:12px;color:var(--m);margin-bottom:8px;font-weight:600}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.role-btn{padding:10px 8px;border-radius:9px;border:1px solid var(--b);background:var(--c);color:var(--t);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:.15s}
+.role-btn.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,var(--c));color:var(--a)}
+
+.picker-box{border:1px solid var(--b);border-radius:12px;background:var(--bg);padding:10px;margin-bottom:12px}
+.picker-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.picker-top b{font-size:13px}
+.picker-sel-badge{font-size:12px;color:var(--a);font-weight:600;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker-search{margin-bottom:8px!important;padding:8px 10px!important;font-size:13px!important}
+.shop-list{display:flex;flex-direction:column;gap:6px;max-height:176px;overflow-y:auto}
+.shop-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;background:var(--c);border:1px solid var(--b);cursor:pointer;text-align:left;color:var(--t);transition:.15s}
+.shop-item:hover,.shop-item.active{border-color:var(--a);background:color-mix(in srgb,var(--a) 8%,var(--c))}
+.shop-left{display:flex;align-items:center;gap:10px;min-width:0}
+.shop-ico{width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--a) 14%,var(--bg));color:var(--a);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.shop-name{font-weight:600;font-size:13px;line-height:1.25;word-break:break-word}
+.shop-sub{font-size:11px;color:var(--m)}
+.shop-arr{color:var(--m);font-size:17px;flex-shrink:0}
+
+/* Admin imkoniyatlari (switch) */
+.tg-perms{width:100%;border:1px solid var(--b);border-radius:12px;background:var(--bg);padding:12px;margin:6px 0}
+.tg-perms-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tg-perms-list{display:flex;flex-direction:column;gap:8px}
+.tg-perm-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:var(--c);border:1px solid var(--b);cursor:pointer;color:var(--t)}
+.tg-perm-info{display:flex;flex-direction:column;gap:2px}
+.tg-perm-title{font-size:14px;font-weight:600;color:var(--t)}
+.tg-perm-desc{font-size:12px;color:var(--m)}
+.tg-switch{position:relative;width:44px;height:24px;flex-shrink:0}
+.tg-switch input{opacity:0;width:0;height:0;position:absolute}
+.tg-slider{position:absolute;inset:0;background:#b9afa3;border-radius:999px;transition:.2s}
+.tg-slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.tg-switch input:checked + .tg-slider{background:var(--a)}
+.tg-switch input:checked + .tg-slider:before{transform:translateX(20px)}
+.perm-tags{display:flex;gap:4px;flex-wrap:wrap;max-width:260px}
+.perm-tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--bg);border:1px solid var(--b);color:var(--t)}
+
+/* HEMIS uslubidagi menyu kartalari */
+.hemiss-card{background:var(--c);border:1px solid var(--b);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.hemiss-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--b);font-weight:700;font-size:16px}
+.hemiss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hemiss-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 12px;border:0;background:transparent;color:#2b78c5;cursor:pointer;font:inherit;text-align:center;transition:.15s;border-right:1px solid var(--b);border-bottom:1px solid var(--b)}
+[data-t=dark] .hemiss-tile{color:#6cb2f7}
+.hemiss-tile:nth-child(2n){border-right:0}
+.hemiss-tile:hover,.hemiss-tile.on{background:color-mix(in srgb,var(--a) 8%,var(--c))}
+.hemiss-ico{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;box-shadow:inset -4px -5px 0 rgba(0,0,0,.14)}
+.hemiss-lbl{font-size:16px;font-weight:500;line-height:1.3}
+.back-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+
+@media(max-width:800px){
+ #side{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;overflow-y:visible}
+ #side h1{display:none}
+ .side-top{width:100%;flex-direction:row;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:2px}
+ #side a{display:none}
+ #main{margin:0;padding:12px}
+}
+@media print{#side,.no{display:none}#main{margin:0}}
+</style></head><body><div id="app"></div><script>
+let T=localStorage.tk,U=JSON.parse(localStorage.u||'null'),P=[],CH=[],WL=[],AL=[],RS=[],RP=[],RPY=[],SLIST=[];
+let SELECTED_SHOP_ID=localStorage.ww_shop_id?Number(localStorage.ww_shop_id):null;
+let LOGIN_ROLE=localStorage.ww_login_role||'entrepreneur';
+let CUR_VIEW='dash';
+let MENU_OPEN=true;
+
+const $=s=>document.querySelector(s),M=n=>Number(n||0).toLocaleString('ru-RU')+" so'm",esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tashkent'});
+
+const UZ_MONTHS=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
+
+const ADMIN_PERMS=[
+ {key:'prod',title:'Ishlab chiqarish kiritish va tahrirlash',desc:"Kunlik palka sonini kiritish, o'zgartirish va o'chirish"},
+ {key:'workers',title:"Ishchilarni qo'shish va boshqarish",desc:"Doimiy va yonlanma ishchi qo'shish, login/parol, tahrirlash"},
+ {key:'pay',title:"To'lovlarni amalga oshirish",desc:"Ishchilarga ish haqi yoki avans berish va qoldiqni ko'rish"},
+ {key:'rep',title:"Hisobotlarni ko'rish va eksport",desc:"Kunlik va davriy hisobotlar, CSV/PDF eksport"},
+ {key:'rat',title:"Reytingni ko'rish",desc:"Ishchilar oylik va umumiy reytingi"},
+ {key:'shops',title:"Sex sozlamalari va boshqaruvi",desc:"Biriktirilgan sex ma'lumotlarini ko'rish"},
+ {key:'set',title:"Sex sozlamalarini o'zgartirish",desc:"1 palka narxi, ish o'rinlari, yonlanma ishchilar soni va tadbirkor puli"}
+];
+const DEFAULT_ADMIN_PERMS=['prod','workers','pay','rep','rat'];
+const DEFAULT_OWNER_PAY=50000;
+
+function clampOwnerShareRatio(v){
+ const n=Number(v);
+ if(!Number.isFinite(n))return 0.5;
+ return Math.min(1,Math.max(0,n));
+}
+/* Tadbirkor beradigan pul (so'm): manfiy bo'lmaydi, butun son */
+function clampOwnerPay(v){
+ const n=Math.round(Number(v));
+ if(!Number.isFinite(n))return DEFAULT_OWNER_PAY;
+ return Math.max(0,n);
+}
+
+function normalizeSettings(raw){
+ const s=raw&&typeof raw==='object'?raw:{};
+ return{
+  rate:Number(s.rate)||5000,
+  slots:Number(s.slots)||4,
+  yonlanmaCount:Math.max(0,Math.min(20,Number(s.yonlanmaCount!==undefined?s.yonlanmaCount:3)||0)),
+  yonlanmaOwnerPay:clampOwnerPay(s.yonlanmaOwnerPay!==undefined?s.yonlanmaOwnerPay:DEFAULT_OWNER_PAY)
+ };
+}
+
+/* Har bir yonlanma ishchi uchun tadbirkor ownerPay so'm beradi (haqidan oshmaydi),
+   qolgani ishlagan doimiy ishchilarga teng bo'linadi */
+function calcYonlanmaSplit(selectedYonWorkers,workerCount,ownerPay){
+ const list=Array.isArray(selectedYonWorkers)?selectedYonWorkers:[];
+ const pay=clampOwnerPay(ownerPay);
+ const totalPay=list.reduce((a,x)=>a+(Number(x.dailyPay)||0),0);
+ const ownerShare=list.reduce((a,x)=>a+Math.min(pay,Number(x.dailyPay)||0),0);
+ const workersShare=Math.max(0,totalPay-ownerShare);
+ const perWorkerDeduction=workerCount>0?Math.floor(workersShare/workerCount):0;
+ return{
+  countUsed:list.length,
+  totalPay,
+  ownerPay:pay,
+  ownerShare,
+  workersShare,
+  perWorkerDeduction,
+  names:list.map(x=>`${formatFullName(x)} (${fmtNum(x.dailyPay)})`).filter(Boolean).join(', ')
+ };
+}
+/* Shu kun uchun kiritilgan yonlanma haqlarini ishchilarga qo'llash: pays = {ishchiId: summa} */
+function applyYonPays(workers,pays){
+ return workers.map(w=>{
+  const v=pays&&pays[w.id]!==undefined?pays[w.id]:pays&&pays[String(w.id)];
+  return{...w,dailyPay:v!==undefined?Math.max(0,Math.round(Number(v)||0)):(Number(w.dailyPay)||0)};
+ });
+}
+/* Ishchining ishlagan kunlari: doimiy ishchi - ids bo'yicha ulushi; yonlanma ishchi - yonlanmaIds bo'yicha o'sha kuni belgilangan haqi */
+function workerEntriesIn(list,w){
+ const wid=Number(w.id),out=[];
+ (list||[]).forEach(x=>{
+  const ids=String(x.ids||'').split(',').map(Number);
+  const yIds=(x.yonlanmaIds||[]).map(Number);
+  if(ids.includes(wid))out.push({...x});
+  else if(yIds.includes(wid)){
+   const v=x.yonlanmaPays&&(x.yonlanmaPays[wid]!==undefined?x.yonlanmaPays[wid]:x.yonlanmaPays[String(wid)]);
+   out.push({...x,per:v!==undefined?(Number(v)||0):(Number(w.dailyPay)||0),isYon:true});
+  }
+ });
+ return out;
+}
+function getYonPays(){
+ const o={};
+ document.querySelectorAll('[data-yonpay]').forEach(i=>{o[i.dataset.yonpay]=parseNum(i.value)});
+ return o;
+}
+
+function normalizeAdminPerms(perms){
+ if(!Array.isArray(perms)||!perms.length)return DEFAULT_ADMIN_PERMS.slice();
+ const valid=new Set(ADMIN_PERMS.map(x=>x.key));
+ return perms.filter(k=>valid.has(k));
+}
+function getUserPerms(user){
+ if(!user)return [];
+ if(user.role==='entrepreneur')return ['dash','prod','workers','adm','pay','rep','rat','shops','set','aud'];
+ if(user.role==='worker')return ['my'];
+ const base=normalizeAdminPerms(user.permissions);
+ return ['dash',...base.filter(k=>k!=='dash')];
+}
+function canAccessView(viewKey){
+ if(!U)return false;
+ if(U.role==='entrepreneur')return true;
+ if(U.role==='worker')return viewKey==='my';
+ return getUserPerms(U).includes(viewKey);
+}
+
+const parseNum=v=>Number(String(v||'').replace(/\D/g,''))||0;
+const fmtNum=v=>{const d=String(v||'').replace(/\D/g,'');return d?d.replace(/\B(?=(\d{3})+(?!\d))/g,' '):''};
+function bindFmt(el){
+ if(!el)return;
+ const pos=el.selectionStart||0,before=el.value.slice(0,pos).replace(/\D/g,'').length;
+ el.value=fmtNum(el.value);
+ let cnt=0,idx=0;
+ while(idx<el.value.length&&cnt<before){if(/\d/.test(el.value[idx]))cnt++;idx++}
+ if(document.activeElement===el)el.setSelectionRange(idx,idx);
+}
+
+function pwField(attrs){
+ return`<div class=pw-wrap><input type=password ${attrs}><button type=button class=pw-eye title="Parolni ko'rish / yashirish" onclick="togglePw(this)">👁</button></div>`;
+}
+function togglePw(btn){
+ const inp=btn.previousElementSibling;
+ if(!inp)return;
+ const show=inp.type==='password';
+ inp.type=show?'text':'password';
+ btn.textContent=show?'🙈':'👁';
+}
+function clearLoginForm(){
+ if($('#lu'))$('#lu').value='';
+ if($('#lp'))$('#lp').value='';
+ if($('#er'))$('#er').textContent='';
+ if($('#lu'))$('#lu').focus();
+}
+async function copyText(txt){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(String(txt));
+   return true;
+  }
+ }catch(_){}
+ const ta=document.createElement('textarea');
+ ta.value=String(txt);
+ ta.style.position='fixed';
+ ta.style.opacity='0';
+ document.body.append(ta);
+ ta.select();
+ const ok=document.execCommand('copy');
+ ta.remove();
+ return ok;
+}
+function showPwModal(title,linesOrSecret,extraNote=''){
+ const o=document.createElement('div');
+ o.className='ov';
+ const isArr=Array.isArray(linesOrSecret);
+ const displaySecret=isArr?linesOrSecret.map(x=>`${x.label}: ${x.val}`).join('\n'):String(linesOrSecret);
+ const bodyHtml=isArr
+  ?linesOrSecret.map(x=>`<div class=copy-box style="margin:6px 0"><span class=m style="font-size:12px;display:block">${esc(x.label)}</span><b>${esc(x.val)}</b></div>`).join('')
+  :`<div class=copy-box>${esc(linesOrSecret)}</div>`;
+ o.innerHTML=`<div class=card>
+  <h3>${esc(title)}</h3>
+  ${extraNote?`<p class=m style="margin:6px 0 10px">${extraNote}</p>`:''}
+  ${bodyHtml}
+  <div class=row style="margin-top:10px">
+   <button type=button class=btn id=cpb>Nusxalash</button>
+   <button type=button class=btn2 id=clb>Yopish</button>
+  </div>
+  <p id=cpm class=m style="margin-top:8px"></p>
+ </div>`;
+ document.body.append(o);
+ o.querySelector('#cpb').onclick=async()=>{
+  const ok=await copyText(displaySecret);
+  o.querySelector('#cpm').textContent=ok?"Ma'lumot qurilmaga nusxalandi":"Nusxalab bo'lmadi";
+ };
+ o.querySelector('#clb').onclick=()=>o.remove();
+ o.onclick=e=>{if(e.target===o)o.remove()};
+}
+
+function normStr(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function buildPersonKey(firstName,lastName,middleName,birthDay,birthYear,birthMonth){
+ return [normStr(firstName),normStr(lastName),normStr(middleName),String(Number(birthDay)||0),String(Number(birthMonth)||0),String(Number(birthYear)||0)].join('|');
+}
+function formatFullName(w){
+ const parts=[w.lastName||'',w.firstName||'',w.middleName||''].map(s=>String(s||'').trim()).filter(Boolean);
+ if(parts.length)return parts.join(' ');
+ return String(w.name||'').trim();
+}
+function formatBirthDate(w){
+ const d=Number(w.birthDay)||0,m=Number(w.birthMonth)||0,y=Number(w.birthYear)||0;
+ if(d&&m&&y)return `${String(d).padStart(2,'0')}.${String(m).padStart(2,'0')}.${y}`;
+ if(d&&y)return `${String(d).padStart(2,'0')}.${y}`;
+ return y?String(y):'';
+}
+
+function toggleNoMiddleName(){
+ const cb=$('#wno_mn');
+ const mn=$('#wmn');
+ if(!cb||!mn)return;
+ if(cb.checked){
+  mn.value='';
+  mn.disabled=true;
+  mn.required=false;
+ }else{
+  mn.disabled=false;
+  mn.required=true;
+ }
+}
+
+function toggleWorkerKindFields(){
+ const kind=($('#wkind')?$('#wkind').value:'regular')||'regular';
+ const wrap=$('#wyon_fields');
+ if(wrap)wrap.style.display=kind==='yonlanma'?'flex':'none';
+}
+
+function syncDobDisplay(){
+ const d=Number($('#wbd')&&$('#wbd').value)||0;
+ const m=Number($('#wbm')&&$('#wbm').value)||0;
+ const y=Number($('#wby')&&$('#wby').value)||0;
+ const box=$('#wdob_box');
+ const txt=$('#wdob_txt');
+ if(!box||!txt)return;
+ if(d&&y){
+  const mm=m?String(m).padStart(2,'0'):'01';
+  txt.textContent=`${String(d).padStart(2,'0')}.${mm}.${y}`;
+  box.classList.remove('unset');
+  box.classList.add('set');
+ }else{
+  txt.textContent='KK.OO.YYYY';
+  box.classList.remove('set');
+  box.classList.add('unset');
+ }
+}
+
+function openDobWheelPicker(){
+ const curYear=new Date().getFullYear();
+ const maxYear=curYear-14;
+ const minYear=1945;
+ let selDay=Number($('#wbd')&&$('#wbd').value)||15;
+ let selMonth=Number($('#wbm')&&$('#wbm').value)||12;
+ let selYear=Number($('#wby')&&$('#wby').value)||2001;
+ if(selYear<minYear||selYear>maxYear)selYear=2001;
+
+ const days=Array.from({length:31},(_,i)=>i+1);
+ const years=[];
+ for(let y=minYear;y<=maxYear;y++)years.push(y);
+
+ const ov=document.createElement('div');
+ ov.className='dob-ov';
+ ov.innerHTML=`<div class="dob-card" onclick="event.stopPropagation()">
+  <div class="dob-title">Tug'ilgan sanasi</div>
+  <div class="dob-wheels">
+   <div class="dob-sel-bar"></div>
+   <div class="dob-col" id="dobColDay"><div class="dob-pad"></div>${days.map(d=>`<div class="dob-opt" data-val="${d}">${d}</div>`).join('')}<div class="dob-pad"></div></div>
+   <div class="dob-col" id="dobColMon"><div class="dob-pad"></div>${UZ_MONTHS.map((mn,i)=>`<div class="dob-opt" data-val="${i+1}">${mn}</div>`).join('')}<div class="dob-pad"></div></div>
+   <div class="dob-col" id="dobColYr"><div class="dob-pad"></div>${years.map(yr=>`<div class="dob-opt" data-val="${yr}">${yr}</div>`).join('')}<div class="dob-pad"></div></div>
+  </div>
+  <div class="dob-actions">
+   <button type="button" class="dob-btn" id="dobCancel">Bekor qilish</button>
+   <button type="button" class="dob-btn" id="dobOk">Ok</button>
+  </div>
+ </div>`;
+ document.body.append(ov);
+
+ const ITEM_H=44;
+ function setupCol(colEl,values,initialVal,onPick){
+  const opts=[...colEl.querySelectorAll('.dob-opt')];
+  let activeVal=initialVal;
+  function highlight(val){
+   activeVal=val;
+   onPick(val);
+   opts.forEach(o=>o.classList.toggle('active',Number(o.dataset.val)===Number(val)));
+  }
+  const idx=Math.max(0,values.indexOf(initialVal));
+  colEl.scrollTop=idx*ITEM_H;
+  highlight(values[idx]);
+
+  let t=null;
+  colEl.addEventListener('scroll',()=>{
+   clearTimeout(t);
+   t=setTimeout(()=>{
+    const i=Math.min(values.length-1,Math.max(0,Math.round(colEl.scrollTop/ITEM_H)));
+    colEl.scrollTo({top:i*ITEM_H,behavior:'smooth'});
+    highlight(values[i]);
+   },65);
+  },{passive:true});
+
+  opts.forEach((o,i)=>{
+   o.onclick=()=>{
+    colEl.scrollTo({top:i*ITEM_H,behavior:'smooth'});
+    highlight(values[i]);
+   };
+  });
+ }
+
+ setupCol(ov.querySelector('#dobColDay'),days,selDay,v=>selDay=v);
+ setupCol(ov.querySelector('#dobColMon'),UZ_MONTHS.map((_,i)=>i+1),selMonth,v=>selMonth=v);
+ setupCol(ov.querySelector('#dobColYr'),years,selYear,v=>selYear=v);
+
+ const close=()=>ov.remove();
+ ov.onclick=close;
+ ov.querySelector('#dobCancel').onclick=close;
+ ov.querySelector('#dobOk').onclick=()=>{
+  if($('#wbd'))$('#wbd').value=selDay;
+  if($('#wbm'))$('#wbm').value=selMonth;
+  if($('#wby'))$('#wby').value=selYear;
+  syncDobDisplay();
+  close();
+ };
+}
+
+const DB_KEY='woodwork_pro_db_v5';
+function makeShopBlock(id,name,ownerId,rate,slots,workers,prod,payments,settingsExtra){
+ return{
+  id,name,ownerId:ownerId||1,
+  settings:normalizeSettings({rate:rate||5000,slots:slots||4,...(settingsExtra||{})}),
+  workers:workers||[],production:prod||[],payments:payments||[],reportNotices:[]
+ };
+}
+
+function defaultDb(){
+ const t=today(),m0=t.slice(0,8)+'01';
+ const wJasur={id:1,personId:1,kind:'regular',dailyPay:0,firstName:'Jasur',lastName:'Karimov',middleName:'Akromovich',birthDay:15,birthMonth:5,birthYear:1996,name:'Karimov Jasur Akromovich',username:'100000001',password:'Jasur4819',active:1};
+ const wSardor={id:2,personId:2,kind:'regular',dailyPay:0,firstName:'Sardor',lastName:'Alimov',middleName:'Botirovich',birthDay:22,birthMonth:8,birthYear:1998,name:'Alimov Sardor Botirovich',username:'100000002',password:'Sardor7294',active:1};
+ const wBekzod={id:3,personId:3,kind:'regular',dailyPay:0,firstName:'Bekzod',lastName:'Rustamov',middleName:'Tohirovich',birthDay:8,birthMonth:3,birthYear:1995,name:'Rustamov Bekzod Tohirovich',username:'100000003',password:'Bekzod3681',active:1};
+ const wOtabek={id:4,personId:4,kind:'regular',dailyPay:0,firstName:'Otabek',lastName:'Tursunov',middleName:'Shavkatovich',birthDay:30,birthMonth:11,birthYear:1999,name:'Tursunov Otabek Shavkatovich',username:'100000004',password:'Otabek9146',active:1};
+ const wYon1={id:6,personId:8,kind:'yonlanma',dailyPay:150000,firstName:'Murod',lastName:'Qodirov',middleName:'Anvarovich',birthDay:10,birthMonth:4,birthYear:1997,name:'Qodirov Murod Anvarovich',username:'100000006',password:'Murod5318',active:1};
+ const wYon2={id:7,personId:9,kind:'yonlanma',dailyPay:150000,firstName:'Farrux',lastName:'Nazarov',middleName:'Sodiqovich',birthDay:19,birthMonth:9,birthYear:2000,name:'Nazarov Farrux Sodiqovich',username:'100000007',password:'Farrux8421',active:1};
+
+ return{
+  persons:[
+   {id:1,firstName:'Jasur',lastName:'Karimov',middleName:'Akromovich',birthDay:15,birthMonth:5,birthYear:1996,username:'100000001',password:'Jasur4819'},
+   {id:2,firstName:'Sardor',lastName:'Alimov',middleName:'Botirovich',birthDay:22,birthMonth:8,birthYear:1998,username:'100000002',password:'Sardor7294'},
+   {id:3,firstName:'Bekzod',lastName:'Rustamov',middleName:'Tohirovich',birthDay:8,birthMonth:3,birthYear:1995,username:'100000003',password:'Bekzod3681'},
+   {id:4,firstName:'Otabek',lastName:'Tursunov',middleName:'Shavkatovich',birthDay:30,birthMonth:11,birthYear:1999,username:'100000004',password:'Otabek9146'},
+   {id:8,firstName:'Murod',lastName:'Qodirov',middleName:'Anvarovich',birthDay:10,birthMonth:4,birthYear:1997,username:'100000006',password:'Murod5318'},
+   {id:9,firstName:'Farrux',lastName:'Nazarov',middleName:'Sodiqovich',birthDay:19,birthMonth:9,birthYear:2000,username:'100000007',password:'Farrux8421'}
+  ],
+  shops:[
+   makeShopBlock(1,"Hasanjo'n mchj",1,65,5,
+    [wJasur,wSardor,wBekzod,wOtabek,{id:5,personId:7,kind:'regular',dailyPay:0,firstName:'Dilmurod',lastName:'Ergashev',middleName:'Karimovich',birthDay:11,birthMonth:2,birthYear:1997,name:'Ergashev Dilmurod Karimovich',username:'100000005',password:'Dilmurod2589',active:1},wYon1,wYon2],
+    [
+     {id:1,date:m0,count:1200,total:78000,per:15600,yonlanmaIds:[],yonlanmaTotal:0,yonlanmaOwnerShare:0,yonlanmaWorkerDed:0,yonlanmaNames:'',ids:'1,2,3,4,5',names:'Karimov Jasur Akromovich, Alimov Sardor Botirovich, Rustamov Bekzod Tohirovich, Tursunov Otabek Shavkatovich, Ergashev Dilmurod Karimovich'},
+     {id:2,date:t,count:1600,total:104000,per:20800,yonlanmaIds:[],yonlanmaTotal:0,yonlanmaOwnerShare:0,yonlanmaWorkerDed:0,yonlanmaNames:'',ids:'1,2,3,4,5',names:'Karimov Jasur Akromovich, Alimov Sardor Botirovich, Rustamov Bekzod Tohirovich, Tursunov Otabek Shavkatovich, Ergashev Dilmurod Karimovich'}
+    ],
+    [{id:1,date:t,workerId:1,name:'Karimov Jasur Akromovich',amount:10000,note:'Avans'}],
+    {yonlanmaCount:3,yonlanmaOwnerPay:DEFAULT_OWNER_PAY}
+   ),
+   makeShopBlock(2,"Zamin Yog'och Ustaxonasi",1,6000,3,
+    [{...wJasur,id:1},{...wSardor,id:2},{id:3,personId:5,kind:'regular',dailyPay:0,firstName:'Azizbek',lastName:'Xolmatov',middleName:'Dilmurodovich',birthDay:12,birthMonth:7,birthYear:1997,name:'Xolmatov Azizbek Dilmurodovich',username:'200000001',password:'Azizbek5827',active:1}],
+    [{id:1,date:t,count:90,total:540000,per:180000,yonlanmaIds:[],yonlanmaTotal:0,yonlanmaOwnerShare:0,yonlanmaWorkerDed:0,yonlanmaNames:'',ids:'1,2,3',names:'Karimov Jasur Akromovich, Alimov Sardor Botirovich, Xolmatov Azizbek Dilmurodovich'}],
+    [],
+    {yonlanmaCount:3,yonlanmaOwnerPay:DEFAULT_OWNER_PAY}
+   ),
+   makeShopBlock(3,'Hunarmand Wood Sexi',1,5500,2,
+    [{...wJasur,id:1},{id:2,personId:6,kind:'regular',dailyPay:0,firstName:'Sanjarbek',lastName:'Sobirov',middleName:'Anvarovich',birthDay:5,birthMonth:1,birthYear:1994,name:'Sobirov Sanjarbek Anvarovich',username:'300000001',password:'Sanjarbek6492',active:1}],
+    [{id:1,date:t,count:80,total:440000,per:220000,yonlanmaIds:[],yonlanmaTotal:0,yonlanmaOwnerShare:0,yonlanmaWorkerDed:0,yonlanmaNames:'',ids:'1,2',names:'Karimov Jasur Akromovich, Sobirov Sanjarbek Anvarovich'}],
+    [],
+    {yonlanmaCount:3,yonlanmaOwnerPay:DEFAULT_OWNER_PAY}
+   )
+  ],
+  admins:[
+   {id:1,name:'Boshliq (Tadbirkor)',username:'admin',password:'admin',role:'entrepreneur',active:1,createdBy:null,shopId:1,permissions:ADMIN_PERMS.map(x=>x.key)},
+   {id:2,name:'Sex Admini',username:'sysadmin',password:'sysadmin',role:'admin',active:1,createdBy:1,shopId:1,permissions:DEFAULT_ADMIN_PERMS.slice()}
+  ],
+  audit:[{ts:new Date().toISOString().replace('T',' ').slice(0,19),user:'admin',action:'LOGIN',detail:'Tizimga kirildi'}]
+ };
+}
+
+function normalizeDb(raw){
+ const d=raw&&typeof raw==='object'?raw:{};
+ if(!Array.isArray(d.admins)||!d.admins.length){
+  d.admins=[
+   {id:1,name:'Boshliq (Tadbirkor)',username:'admin',password:'admin',role:'entrepreneur',active:1,createdBy:null,shopId:1,permissions:ADMIN_PERMS.map(x=>x.key)},
+   {id:2,name:'Sex Admini',username:'sysadmin',password:'sysadmin',role:'admin',active:1,createdBy:1,shopId:1,permissions:DEFAULT_ADMIN_PERMS.slice()}
+  ];
+ }
+ if(!Array.isArray(d.audit))d.audit=[];
+ if(!Array.isArray(d.shops)||!d.shops.length)d.shops=[makeShopBlock(1,"Hasanjo'n mchj",1,65,5)];
+ d.shops=d.shops.map((s,idx)=>({
+  id:Number(s.id)||(idx+1),
+  name:String(s.name||`Sex #${idx+1}`).trim(),
+  ownerId:Number(s.ownerId)||1,
+  settings:normalizeSettings(s.settings),
+  workers:Array.isArray(s.workers)?s.workers.map(w=>({
+   ...w,
+   kind:w.kind==='yonlanma'?'yonlanma':'regular',
+   dailyPay:Number(w.dailyPay)||(w.kind==='yonlanma'?150000:0)
+  })):[],
+  production:Array.isArray(s.production)?s.production:[],
+  payments:Array.isArray(s.payments)?s.payments:[],
+  reportNotices:Array.isArray(s.reportNotices)?s.reportNotices:[]
+ }));
+ const defaultShopId=d.shops[0].id;
+ d.admins=d.admins.map(a=>({
+  ...a,
+  role:a.role||'entrepreneur',
+  shopId:Number(a.shopId)||defaultShopId,
+  permissions:normalizeAdminPerms(a.permissions)
+ }));
+ if(!Array.isArray(d.persons))d.persons=[];
+ return d;
+}
+
+function loadDb(){
+ try{
+  const raw=localStorage.getItem(DB_KEY);
+  if(raw)return normalizeDb(JSON.parse(raw));
+  for(const oldKey of ['woodwork_pro_db_v4','woodwork_pro_db_v3','woodwork_pro_db_v2','woodwork_pro_db_v1']){
+   const oldRaw=localStorage.getItem(oldKey);
+   if(oldRaw){
+    const d=normalizeDb(JSON.parse(oldRaw));
+    localStorage.setItem(DB_KEY,JSON.stringify(d));
+    return d;
+   }
+  }
+ }catch(_){}
+ const d=defaultDb();
+ localStorage.setItem(DB_KEY,JSON.stringify(d));
+ return d;
+}
+function saveDb(d){localStorage.setItem(DB_KEY,JSON.stringify(d))}
+function logAudit(d,action,detail){
+ d.audit.unshift({ts:new Date().toISOString().replace('T',' ').slice(0,19),user:(U&&U.username)||'admin',action,detail});
+}
+
+function getAllowedShopIdsForUser(d,user){
+ if(!user)return d.shops.map(s=>Number(s.id));
+ if(user.role==='admin'){
+  const dbAdm=d.admins.find(a=>Number(a.id)===Number(user.id)||String(a.username||'').toLowerCase()===String(user.username||'').toLowerCase());
+  const assignedShopId=Number((dbAdm&&dbAdm.shopId)||user.shopId||(d.shops[0]&&d.shops[0].id)||1);
+  const exists=d.shops.some(s=>Number(s.id)===assignedShopId);
+  return exists?[assignedShopId]:(d.shops[0]?[Number(d.shops[0].id)]:[]);
+ }
+ if(user.role==='entrepreneur'){
+  const owned=d.shops.filter(s=>Number(s.ownerId)===Number(user.id)).map(s=>Number(s.id));
+  if(owned.length)return owned;
+  return d.shops.length?[Number(d.shops[0].id)]:[];
+ }
+ return d.shops.map(s=>Number(s.id));
+}
+
+function getActiveShop(d,explicitShopId){
+ const allowed=getAllowedShopIdsForUser(d,U);
+ const requested=Number(explicitShopId||SELECTED_SHOP_ID||(U&&U.shopId)||(allowed[0])||(d.shops[0]&&d.shops[0].id)||1);
+ const finalId=(U&&allowed.length&&!allowed.includes(requested))?allowed[0]:requested;
+ return d.shops.find(s=>Number(s.id)===finalId)||d.shops.find(s=>allowed.includes(Number(s.id)))||d.shops[0];
+}
+function isShopNameTaken(d,name,ignoreShopId){
+ const norm=normStr(name);
+ if(!norm)return true;
+ return d.shops.some(s=>Number(s.id)!==Number(ignoreShopId)&&normStr(s.name)===norm);
+}
+function genUniqueWorkerPassword(d,firstName){
+ const cleanName=(String(firstName||'Ishchi').trim().split(/\s+/)[0].replace(/[^A-Za-z0-9\u0400-\u04FF']/g,''))||'Ishchi';
+ const existingPw=new Set();
+ (d.persons||[]).forEach(p=>{if(p.password)existingPw.add(String(p.password))});
+ (d.shops||[]).forEach(s=>{(s.workers||[]).forEach(w=>{if(w.password)existingPw.add(String(w.password))})});
+ (d.admins||[]).forEach(a=>{if(a.password)existingPw.add(String(a.password))});
+ const digits=['0','1','2','3','4','5','6','7','8','9'];
+ let candidate='',guard=0;
+ do{
+  const pool=[...digits];
+  const firstIdx=1+Math.floor(Math.random()*9);
+  let four=pool.splice(firstIdx,1)[0];
+  for(let i=0;i<3;i++)four+=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+  candidate=`${cleanName}${four}`;
+  guard++;
+ }while(existingPw.has(candidate)&&guard<300);
+ return candidate;
+}
+function genUniqueLogin(d){
+ const used=new Set();
+ (d.persons||[]).forEach(p=>used.add(String(p.username||'').toLowerCase()));
+ (d.shops||[]).forEach(s=>{(s.workers||[]).forEach(w=>used.add(String(w.username||'').toLowerCase()))});
+ (d.admins||[]).forEach(a=>used.add(String(a.username||'').toLowerCase()));
+ let code='';
+ do{code=String(Math.floor(100000000+Math.random()*900000000))}while(used.has(code));
+ return code;
+}
+
+function getWorkerShops(d,person){
+ const result=[];
+ d.shops.forEach(s=>{
+  const wk=(s.workers||[]).find(w=>
+   (person.id&&Number(w.personId)===Number(person.id))||
+   (w.username&&person.username&&String(w.username).toLowerCase()===String(person.username).toLowerCase())||
+   (buildPersonKey(w.firstName,w.lastName,w.middleName,w.birthDay,w.birthYear,w.birthMonth)===buildPersonKey(person.firstName,person.lastName,person.middleName,person.birthDay,person.birthYear,person.birthMonth))
+  );
+  if(wk){
+   const wid=wk.id;
+   const prodMap=new Map(),payMap=new Map();
+   workerEntriesIn(s.production,wk).forEach(x=>prodMap.set(Number(x.id),x));
+   s.payments.forEach(x=>{if(x.workerId===wid||normStr(x.name)===normStr(formatFullName(wk)))payMap.set(Number(x.id),{...x})});
+   (s.reportNotices||[]).forEach(n=>{
+    const wd=n.perWorker&&n.perWorker[String(wid)];
+    if(!wd)return;
+    if(!(n.deletedBy||[]).includes(wid)){
+     (wd.prodItems||[]).forEach(item=>{if(!prodMap.has(Number(item.id)))prodMap.set(Number(item.id),{...item})});
+     (wd.payItems||[]).forEach(pay=>{if(!payMap.has(Number(pay.id)))payMap.set(Number(pay.id),{...pay})});
+    }
+   });
+   const mine=[...prodMap.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+   const myPay=[...payMap.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+   const total=mine.reduce((a,x)=>a+(+x.per||0),0);
+   const paid=myPay.reduce((a,x)=>a+(+x.amount||0),0);
+   const notices=(s.reportNotices||[])
+    .filter(n=>{const wd=n.perWorker&&n.perWorker[String(wid)];return wd&&!(n.deletedBy||[]).includes(wid)&&!(n.keptBy||[]).includes(wid)})
+    .map(n=>{const wd=n.perWorker[String(wid)];return{id:n.id,createdAt:n.createdAt,from:n.from,to:n.to,daysCount:wd.daysCount||0,earned:wd.earned||0,paid:wd.paid||0}});
+   result.push({shopId:s.id,shopName:s.name,workerId:wid,active:wk.active,days:mine.length,total,paid,owed:total-paid,history:mine.map(x=>({date:x.date,count:x.count,amount:x.per})),payments:myPay,notices});
+  }
+ });
+ return result;
+}
+
+function checkLocalCreds(login,password){
+ const d=loadDb(),u=String(login||'').trim().toLowerCase(),pw=String(password||'');
+ if(!u||!pw)return false;
+ const adm=d.admins.find(x=>x.username.toLowerCase()===u&&x.active&&(x.password||x.username.toLowerCase())===pw);
+ if(adm||(u==='admin'&&pw==='admin'))return true;
+ return (d.persons||[]).some(p=>String(p.username||'').toLowerCase()===u&&String(p.password||'')===pw);
+}
+
+function verifyIdentity(msg,actionLabel="Tasdiqlash va o'chirish"){
+ return new Promise(resolve=>{
+  const o=document.createElement('div');
+  o.className='ov';
+  o.innerHTML=`<form class=card id=idForm>
+   <div class=auth-badge>🔐 SHAXSNI TASDIQLASH</div>
+   <h3 style="margin:0 0 8px">Shaxsingizni tasdiqlang</h3>
+   <p class=m style="margin:0 0 12px">${msg}</p>
+   <label style="margin-bottom:10px">Login<input id=vl value="${esc((U&&U.username)||'')}" placeholder="Login kiriting" autocapitalize=off autocorrect=off spellcheck=false required></label>
+   <label style="margin-bottom:10px">Parol${pwField('id=vp placeholder="Parolni kiriting" required')}</label>
+   <p id=ver class=err style="margin:0 0 10px"></p>
+   <div class=row>
+    <button type=submit class=btn>${esc(actionLabel)}</button>
+    <button type=button class=btn2 id=vx>Bekor qilish</button>
+   </div>
+  </form>`;
+  document.body.append(o);
+  const close=val=>{o.remove();resolve(val)};
+  o.querySelector('#vx').onclick=()=>close(null);
+  o.onclick=e=>{if(e.target===o)close(null)};
+  o.querySelector('#idForm').onsubmit=e=>{
+   e.preventDefault();
+   const username=o.querySelector('#vl').value.trim().toLowerCase(),password=o.querySelector('#vp').value;
+   if(checkLocalCreds(username,password))close({username,password,adminUser:username,adminPass:password,login:username});
+   else o.querySelector('#ver').textContent="Login yoki parol noto'g'ri";
+  };
+  setTimeout(()=>{const p=o.querySelector('#vp');if(p)p.focus()},20);
+ });
+}
+
+function openCreateEntrepreneurShopModal(){
+ const o=document.createElement('div');
+ o.className='ov';
+ o.innerHTML=`<form class=card id=newEntForm>
+  <div class=auth-badge>🏭 YANGI TADBIRKOR — SEX YARATISH</div>
+  <h3 style="margin:0 0 8px">Yangi sex ochish</h3>
+  <p class=m style="margin:0 0 12px">Sex nomi boshqa sexlar bilan bir xil bo'lmasligi kerak. Yaratilgach faqat o'z sexingiz ma'lumotlari ko'rinadi.</p>
+  <label style="margin-bottom:10px">Sex nomi (unikal)<input id=ns_name placeholder="Masalan: Fayz Yog'och Sexi" required></label>
+  <div class=row style="margin-bottom:10px">
+   <label style="flex:1">1 palka narxi (so'm)<input id=ns_rate type=number min=1 value=5000 required></label>
+   <label style="flex:1">Kunlik ish o'rinlari<input id=ns_slots type=number min=1 value=4 required></label>
+  </div>
+  <label style="margin-bottom:10px">Tadbirkor ismi<input id=ns_owner placeholder="Masalan: Anvar Karimov" required></label>
+  <label style="margin-bottom:10px">Login<input id=ns_user placeholder="Masalan: anvar_mebel" autocapitalize=off required></label>
+  <label style="margin-bottom:10px">Parol${pwField('id=ns_pass minlength=4 placeholder="Kamida 4 belgi" required')}</label>
+  <p id=ns_err class=err style="margin:0 0 10px"></p>
+  <div class=row>
+   <button type=submit class=btn style="flex:1">Sex yaratish va kirish</button>
+   <button type=button class=btn2 id=ns_cancel>Bekor qilish</button>
+  </div>
+ </form>`;
+ document.body.append(o);
+ const close=()=>o.remove();
+ o.querySelector('#ns_cancel').onclick=close;
+ o.onclick=e=>{if(e.target===o)close()};
+ o.querySelector('#newEntForm').onsubmit=async e=>{
+  e.preventDefault();
+  try{
+   const res=await api('shops','POST',{
+    name:o.querySelector('#ns_name').value,
+    rate:+o.querySelector('#ns_rate').value,
+    slots:+o.querySelector('#ns_slots').value,
+    ownerName:o.querySelector('#ns_owner').value,
+    username:o.querySelector('#ns_user').value,
+    password:o.querySelector('#ns_pass').value,
+    role:'entrepreneur'
+   });
+   SELECTED_SHOP_ID=Number(res.id);
+   LOGIN_ROLE='entrepreneur';
+   localStorage.ww_shop_id=String(SELECTED_SHOP_ID);
+   localStorage.ww_login_role=LOGIN_ROLE;
+   const auth=await api('login','POST',{
+    username:o.querySelector('#ns_user').value.trim().toLowerCase(),
+    password:o.querySelector('#ns_pass').value,
+    shopId:SELECTED_SHOP_ID,
+    role:'entrepreneur'
+   });
+   T=auth.token;U=auth.user;
+   localStorage.tk=T;localStorage.u=JSON.stringify(U);
+   close();
+   await boot();
+  }catch(err){
+   o.querySelector('#ns_err').textContent=err;
+  }
+ };
+}
+
+function localApi(p,m,b){
+ const d=loadDb(),method=(m||'GET').toUpperCase(),[path,qs]=p.split('?'),q=new URLSearchParams(qs||'');
+ const reqShopId=q.get('shopId')||(b&&b.shopId)||SELECTED_SHOP_ID;
+ const shop=getActiveShop(d,reqShopId);
+
+ if(path==='login'&&method==='POST'){
+  const u=String(b.username||'').trim().toLowerCase(),pw=String(b.password||'');
+  const expectedRole=b.role||LOGIN_ROLE||'entrepreneur';
+
+  if(expectedRole==='worker'){
+   const person=(d.persons||[]).find(x=>String(x.username||'').toLowerCase()===u&&String(x.password||'')===pw);
+   if(!person)throw "Login yoki parol noto'g'ri";
+   const wShops=getWorkerShops(d,person);
+   const targetShop=wShops.find(ws=>Number(ws.shopId)===Number(b.shopId))||(wShops[0]?getActiveShop(d,wShops[0].shopId):getActiveShop(d,b.shopId));
+   SELECTED_SHOP_ID=targetShop.id;
+   localStorage.ww_shop_id=String(SELECTED_SHOP_ID);
+   return{
+    token:'local-token',
+    user:{id:person.id,personId:person.id,name:formatFullName(person),username:person.username,role:'worker',shopId:targetShop.id,shopName:targetShop.name,shopsCount:wShops.length}
+   };
+  }
+
+  const adm=d.admins.find(x=>x.username.toLowerCase()===u&&x.active&&(x.password||x.username.toLowerCase())===pw);
+  if(adm||(u==='admin'&&pw==='admin')){
+   const admRole=(adm&&adm.role)||expectedRole;
+   let chosenShop=null;
+   if(admRole==='admin'){
+    const lockedShopId=Number((adm&&adm.shopId)||(d.shops[0]&&d.shops[0].id)||1);
+    chosenShop=d.shops.find(s=>Number(s.id)===lockedShopId)||d.shops[0];
+   }else{
+    const ownedShops=(adm&&adm.id)?d.shops.filter(s=>Number(s.ownerId)===Number(adm.id)):[];
+    if(ownedShops.length){
+     chosenShop=ownedShops.find(s=>Number(s.id)===Number(b.shopId))||ownedShops[0];
+    }else{
+     const chosenShopId=Number(b.shopId||SELECTED_SHOP_ID||(adm&&adm.shopId)||(d.shops[0]&&d.shops[0].id)||1);
+     chosenShop=d.shops.find(s=>Number(s.id)===chosenShopId)||d.shops[0];
+    }
+   }
+   SELECTED_SHOP_ID=chosenShop.id;
+   localStorage.ww_shop_id=String(chosenShop.id);
+   const perms=admRole==='entrepreneur'?ADMIN_PERMS.map(x=>x.key):normalizeAdminPerms(adm&&adm.permissions);
+   return{
+    token:'local-token',
+    user:{id:adm?adm.id:1,name:adm?adm.name:'Boshliq',username:adm?adm.username:u,role:admRole,shopId:chosenShop.id,shopName:chosenShop.name,permissions:perms}
+   };
+  }
+  throw "Login yoki parol noto'g'ri";
+ }
+
+ if(path==='shops'&&method==='GET'){
+  const allowedIds=getAllowedShopIdsForUser(d,U);
+  const list=U?d.shops.filter(s=>allowedIds.includes(Number(s.id))):d.shops;
+  return list.map(s=>{
+   const st=normalizeSettings(s.settings);
+   return{
+    id:s.id,name:s.name,ownerId:s.ownerId,
+    rate:st.rate,slots:st.slots,
+    yonlanmaCount:st.yonlanmaCount,
+    yonlanmaOwnerPay:st.yonlanmaOwnerPay,
+    workersCount:(s.workers||[]).length
+   };
+  });
+ }
+
+ if(path==='shops'&&method==='POST'){
+  if(U&&U.role==='admin')throw "Tayinlangan admin yangi sex yarata olmaydi";
+  const name=String(b.name||'').trim();
+  if(!name)throw "Sex nomini kiriting";
+  if(isShopNameTaken(d,name,null))throw "Bunday nomli sex allaqachon mavjud! Boshqa nom kiriting";
+
+  let ownerId=(U&&U.id)||1;
+  if(b.username&&b.password){
+   const uname=String(b.username).trim().toLowerCase();
+   if(d.admins.some(a=>a.username.toLowerCase()===uname)||(d.persons||[]).some(p=>String(p.username||'').toLowerCase()===uname)){
+    throw "Bu login allaqachon band! Boshqa login kiriting";
+   }
+   ownerId=(d.admins.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+   d.admins.push({
+    id:ownerId,
+    name:String(b.ownerName||name).trim(),
+    username:uname,
+    password:String(b.password),
+    role:b.role||'entrepreneur',
+    active:1,
+    createdBy:null,
+    shopId:0,
+    permissions:ADMIN_PERMS.map(x=>x.key)
+   });
+  }
+
+  const id=(d.shops.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+  const newShop=makeShopBlock(id,name,ownerId,+b.rate||5000,+b.slots||4,[],[],[]);
+  d.shops.push(newShop);
+  const createdAdm=d.admins.find(a=>a.id===ownerId);
+  if(createdAdm)createdAdm.shopId=id;
+  SELECTED_SHOP_ID=id;
+  localStorage.ww_shop_id=String(id);
+  logAudit(d,'ADD_SHOP',`[${name}] yaratildi`);
+  saveDb(d);
+  return{ok:1,id,name};
+ }
+
+ if(path.startsWith('shops/')&&method==='PUT'){
+  if(U&&U.role==='admin')throw "Tayinlangan admin boshqa sexni o'zgartira olmaydi";
+  const id=+path.split('/')[1];
+  const target=d.shops.find(s=>Number(s.id)===id);
+  if(!target)throw "Sex topilmadi";
+  if(U&&U.role==='entrepreneur'&&Number(target.ownerId)!==Number(U.id))throw "Bu sex sizga tegishli emas";
+  if(b.name!==undefined){
+   const name=String(b.name||'').trim();
+   if(!name)throw "Sex nomi bo'sh bo'lmasligi kerak";
+   if(isShopNameTaken(d,name,id))throw "Bu nom boshqa sexga tegishli! Bir xil nom bo'lishi mumkin emas";
+   target.name=name;
+   if(U&&Number(U.shopId)===id){U={...U,shopName:name};localStorage.u=JSON.stringify(U)}
+  }
+  if(b.rate!==undefined||b.slots!==undefined){
+   target.settings=normalizeSettings({...target.settings,rate:+b.rate||target.settings.rate,slots:+b.slots||target.settings.slots});
+  }
+  logAudit(d,'EDIT_SHOP',target.name);
+  saveDb(d);
+  return{ok:1,name:target.name};
+ }
+
+ if(path==='settings'&&method==='GET')return normalizeSettings(shop.settings);
+ if(path==='settings'&&method==='PUT'){
+  const prev=normalizeSettings(shop.settings);
+  shop.settings=normalizeSettings({
+   rate:b.rate!==undefined?+b.rate:prev.rate,
+   slots:b.slots!==undefined?+b.slots:prev.slots,
+   yonlanmaCount:b.yonlanmaCount!==undefined?+b.yonlanmaCount:prev.yonlanmaCount,
+   yonlanmaOwnerPay:b.yonlanmaOwnerPay!==undefined?+b.yonlanmaOwnerPay:prev.yonlanmaOwnerPay
+  });
+  if(b.shopName!==undefined){
+   const name=String(b.shopName||'').trim();
+   if(!name)throw "Sex nomi bo'sh bo'lmasligi kerak";
+   if(isShopNameTaken(d,name,shop.id))throw "Bu nom boshqa sexga tegishli! Bir xil nom bo'lishi mumkin emas";
+   shop.name=name;
+   if(U&&Number(U.shopId)===Number(shop.id)){U={...U,shopName:name};localStorage.u=JSON.stringify(U)}
+  }
+  logAudit(d,'SETTINGS',`[${shop.name}] Narx: ${shop.settings.rate}, O'rin: ${shop.settings.slots}, Yonlanma: ${shop.settings.yonlanmaCount} ta, Tadbirkor puli: ${shop.settings.yonlanmaOwnerPay}`);
+  saveDb(d);
+  return shop.settings;
+ }
+
+ if(path==='workers'&&method==='GET'){
+  return shop.workers.map(w=>{
+   const p=(d.persons||[]).find(x=>Number(x.id)===Number(w.personId)||String(x.username)===String(w.username));
+   const kind=w.kind==='yonlanma'?'yonlanma':'regular';
+   return{
+    ...w,
+    kind,
+    dailyPay:Number(w.dailyPay)||(kind==='yonlanma'?150000:0),
+    firstName:w.firstName||(p&&p.firstName)||'',
+    lastName:w.lastName||(p&&p.lastName)||'',
+    middleName:w.middleName||(p&&p.middleName)||'',
+    birthDay:Number(w.birthDay||(p&&p.birthDay)||0),
+    birthMonth:Number(w.birthMonth||(p&&p.birthMonth)||0),
+    birthYear:Number(w.birthYear||(p&&p.birthYear)||0),
+    name:formatFullName(w),
+    username:(p&&p.username)||w.username,
+    password:(p&&p.password)||w.password
+   };
+  });
+ }
+
+ if(path==='workers'&&method==='POST'){
+  const firstName=String(b.firstName||'').trim();
+  const lastName=String(b.lastName||'').trim();
+  const noMiddle=Boolean(b.noMiddleName);
+  const middleName=noMiddle?'':String(b.middleName||'').trim();
+  const birthDay=Number(b.birthDay)||0;
+  const birthMonth=Number(b.birthMonth)||1;
+  const birthYear=Number(b.birthYear)||0;
+  const kind=b.kind==='yonlanma'?'yonlanma':'regular';
+  const dailyPay=kind==='yonlanma'?(Number(b.dailyPay)||150000):0;
+
+  if(!lastName||!firstName)throw "Familiyasi va ismini kiriting";
+  if(!noMiddle&&!middleName)throw "Otasining ismini kiriting yoki «Otasining ismi yo'q» katakchasini belgilang";
+  if(!birthDay||birthDay<1||birthDay>31)throw "Tug'ilgan sanani (kunni) tanlang";
+  const curYear=new Date().getFullYear();
+  if(!birthYear||birthYear<1940||birthYear>curYear-14)throw "Tug'ilgan yilni to'g'ri tanlang";
+
+  const fullName=formatFullName({firstName,lastName,middleName});
+  const key=buildPersonKey(firstName,lastName,middleName,birthDay,birthYear,birthMonth);
+  let person=(d.persons||[]).find(p=>buildPersonKey(p.firstName,p.lastName,p.middleName,p.birthDay,p.birthYear,p.birthMonth)===key);
+  let alreadyRegistered=false;
+  if(person){
+   alreadyRegistered=true;
+   if(shop.workers.some(w=>Number(w.personId)===Number(person.id)||String(w.username)===String(person.username))){
+    return{ok:1,alreadyRegistered:true,sameShop:true,username:person.username,password:person.password,fullName:formatFullName(person)};
+   }
+  }else{
+   const pid=(d.persons.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+   person={id:pid,firstName,lastName,middleName,birthDay,birthMonth,birthYear,username:genUniqueLogin(d),password:genUniqueWorkerPassword(d,firstName)};
+   d.persons.push(person);
+  }
+  const wid=(shop.workers.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+  shop.workers.push({id:wid,personId:person.id,kind,dailyPay,firstName:person.firstName,lastName:person.lastName,middleName:person.middleName,birthDay:person.birthDay,birthMonth:person.birthMonth,birthYear:person.birthYear,name:fullName,username:person.username,password:person.password,active:1});
+  logAudit(d,alreadyRegistered?'LINK_EXISTING_WORKER':'ADD_WORKER',`[${shop.name}] (${kind==='yonlanma'?'Yonlanma':'Doimiy'}) ${fullName} (${person.username})`);
+  saveDb(d);
+  return{ok:1,alreadyRegistered,kind,username:person.username,password:person.password,fullName};
+ }
+
+ if(path.startsWith('workers/')&&method==='PUT'){
+  const id=+path.split('/')[1],w=shop.workers.find(x=>x.id===id);
+  if(w){
+   const person=(d.persons||[]).find(p=>Number(p.id)===Number(w.personId)||String(p.username)===String(w.username));
+   if(b.firstName!==undefined)w.firstName=String(b.firstName||'').trim();
+   if(b.lastName!==undefined)w.lastName=String(b.lastName||'').trim();
+   if(b.noMiddleName)w.middleName='';
+   else if(b.middleName!==undefined)w.middleName=String(b.middleName||'').trim();
+   if(b.birthDay!==undefined)w.birthDay=Number(b.birthDay)||w.birthDay;
+   if(b.birthMonth!==undefined)w.birthMonth=Number(b.birthMonth)||w.birthMonth;
+   if(b.birthYear!==undefined)w.birthYear=Number(b.birthYear)||w.birthYear;
+   if(b.kind!==undefined)w.kind=b.kind==='yonlanma'?'yonlanma':'regular';
+   if(b.dailyPay!==undefined)w.dailyPay=w.kind==='yonlanma'?(Number(b.dailyPay)||150000):0;
+   w.name=formatFullName(w);
+   if(person){
+    person.firstName=w.firstName;person.lastName=w.lastName;person.middleName=w.middleName;person.birthDay=w.birthDay;person.birthMonth=w.birthMonth;person.birthYear=w.birthYear;
+    if(b.regenPassword)person.password=genUniqueWorkerPassword(d,person.firstName);
+    w.password=person.password;
+    d.shops.forEach(s=>{(s.workers||[]).forEach(ow=>{if(Number(ow.personId)===Number(person.id)){Object.assign(ow,{firstName:person.firstName,lastName:person.lastName,middleName:person.middleName,birthDay:person.birthDay,birthMonth:person.birthMonth,birthYear:person.birthYear,name:formatFullName(person),password:person.password})}})});
+   }
+   if(b.active!==undefined)w.active=b.active;
+   logAudit(d,'EDIT_WORKER',`[${shop.name}] ${w.name}`);saveDb(d);
+  }
+  return{ok:1,password:w?w.password:undefined};
+ }
+ if(path.startsWith('workers/')&&method==='DELETE'){
+  const id=+path.split('/')[1],w=shop.workers.find(x=>x.id===id);
+  shop.workers=shop.workers.filter(x=>x.id!==id);shop.payments=shop.payments.filter(x=>x.workerId!==id);
+  logAudit(d,'DEL_WORKER',`[${shop.name}] ${w?w.name:String(id)}`);saveDb(d);return{ok:1};
+ }
+
+ if(path==='admins'&&method==='GET'){
+  const myShopIds=new Set(getAllowedShopIdsForUser(d,U));
+  return d.admins
+   .filter(x=>Number(x.id)===Number(U.id)||(x.role==='admin'&&myShopIds.has(Number(x.shopId))&&Number(x.createdBy||1)===Number(U.id)))
+   .map(({password,...rest})=>({...rest,shopId:Number(rest.shopId)||shop.id,permissions:normalizeAdminPerms(rest.permissions)}));
+ }
+ if(path==='admins'&&method==='POST'){
+  if(U&&U.role!=='entrepreneur')throw "Faqat tadbirkor admin qo'sha oladi";
+  const uname=String(b.username||'').trim().toLowerCase();
+  if(!uname)throw "Login kiritilmadi";
+  if(d.admins.some(x=>x.username.toLowerCase()===uname)||(d.persons||[]).some(p=>String(p.username||'').toLowerCase()===uname))throw "Bu login allaqachon mavjud";
+  const targetShopId=Number(b.shopId||shop.id);
+  const targetShop=d.shops.find(s=>Number(s.id)===targetShopId);
+  if(!targetShop||Number(targetShop.ownerId)!==Number(U.id))throw "Admin faqat o'zingizga tegishli sexga tayinlanishi mumkin";
+  const id=(d.admins.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+  const perms=normalizeAdminPerms(b.permissions);
+  d.admins.push({id,name:String(b.name||'').trim(),username:uname,password:String(b.password||''),role:'admin',active:1,createdBy:(U&&U.id)||1,shopId:targetShop.id,permissions:perms});
+  logAudit(d,'ADD_ADMIN',`${uname} -> [${targetShop.name}] (${perms.length} huquq)`);saveDb(d);return{ok:1};
+ }
+ if(path.startsWith('admins/')&&method==='PUT'){
+  const id=+path.split('/')[1],a=d.admins.find(x=>x.id===id);
+  if(!a)throw "Admin topilmadi";
+  if(b.name!==undefined)a.name=String(b.name||'').trim();
+  if(b.username!==undefined){
+   const uname=String(b.username||'').trim().toLowerCase();
+   if(!uname)throw "Login bo'sh bo'lmasligi kerak";
+   if(d.admins.some(x=>x.id!==id&&x.username.toLowerCase()===uname)||(d.persons||[]).some(p=>String(p.username||'').toLowerCase()===uname))throw "Bu login boshqa foydalanuvchida bor";
+   a.username=uname;
+  }
+  if(b.password)a.password=String(b.password);
+  if(b.active!==undefined)a.active=b.active;
+  if(b.shopId!==undefined&&a.role==='admin'){
+   const nextShopId=Number(b.shopId);
+   const nextShop=d.shops.find(s=>Number(s.id)===nextShopId);
+   if(nextShop&&(!U||U.role!=='entrepreneur'||Number(nextShop.ownerId)===Number(U.id))){
+    a.shopId=nextShop.id;
+   }
+  }
+  if(Array.isArray(b.permissions))a.permissions=normalizeAdminPerms(b.permissions);
+  logAudit(d,'EDIT_ADMIN',a.username);saveDb(d);return{ok:1};
+ }
+ if(path.startsWith('admins/')&&method==='DELETE'){
+  const id=+path.split('/')[1],a=d.admins.find(x=>x.id===id);
+  if(!a)throw "Admin topilmadi";
+  if(id===(U&&U.id))throw "O'zingizni o'chira olmaysiz";
+  const creatorId=a.createdBy!==undefined&&a.createdBy!==null?+a.createdBy:1;
+  if(creatorId!==+(U&&U.id))throw "Faqat o'zingiz qo'shgan adminni o'chira olasiz";
+  d.admins=d.admins.filter(x=>x.id!==id);logAudit(d,'DEL_ADMIN',a.username);saveDb(d);return{ok:1};
+ }
+
+ if(path==='production'&&method==='GET'){const from=q.get('from'),to=q.get('to');return shop.production.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to))}
+ if(path==='production'&&method==='POST'){
+  if(!b.date||b.date>today())throw "Kelasi vaqtga ishlab chiqarish yozib bo'lmaydi";
+  const st=normalizeSettings(shop.settings);
+  const ids=(b.workerIds||[]).map(Number);
+  if(ids.length!==st.slots)throw `Kunlik ish o'rinlari ${st.slots} ta: aynan ${st.slots} nafar doimiy ishchi belgilang`;
+  const yonIds=(b.yonlanmaIds||[]).map(Number);
+  if(yonIds.length>st.yonlanmaCount)throw `Sozlamada maksimal ${st.yonlanmaCount} ta yonlanma ishchi belgilangan`;
+  const needYon=Math.min(st.yonlanmaCount,shop.workers.filter(w=>w.kind==='yonlanma'&&w.active).length);
+  if(yonIds.length<needYon)throw `Sozlamada ${st.yonlanmaCount} ta yonlanma ishchi belgilangan: kamida ${needYon} ta yonlanma ishchi tanlang (hozir ${yonIds.length} ta)`;
+  const selectedYon=applyYonPays(shop.workers.filter(w=>w.kind==='yonlanma'&&yonIds.includes(Number(w.id))),b.yonlanmaPays);
+  const ownerPay=b.yonlanmaOwnerPay!==undefined?clampOwnerPay(b.yonlanmaOwnerPay):st.yonlanmaOwnerPay;
+  const n=ids.length,total=(+b.count||0)*st.rate;
+  const split=calcYonlanmaSplit(selectedYon,n,ownerPay);
+  const per=Math.floor(total/n)-split.perWorkerDeduction;
+  const names=shop.workers.filter(x=>ids.includes(x.id)).map(x=>formatFullName(x)).join(', ');
+  const id=(shop.production.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+  shop.production.unshift({
+   id,date:b.date,count:+b.count||0,total,per,
+   yonlanmaIds:selectedYon.map(y=>y.id),
+   yonlanmaTotal:split.totalPay,
+   yonlanmaOwnerPay:ownerPay,
+   yonlanmaPays:Object.fromEntries(selectedYon.map(y=>[y.id,y.dailyPay])),
+   yonlanmaOwnerShare:split.ownerShare,
+   yonlanmaWorkerDed:split.perWorkerDeduction,
+   yonlanmaNames:split.names,
+   ids:ids.join(','),names
+  });
+  logAudit(d,'ADD_PROD',`[${shop.name}] ${b.date}: ${fmtNum(b.count)} dona, yonlanma: ${selectedYon.length} ta`);saveDb(d);return{ok:1};
+ }
+ if(path.startsWith('production/')&&method==='PUT'){
+  if(!b.date||b.date>today())throw "Kelasi vaqtga ishlab chiqarish yozib bo'lmaydi";
+  const st=normalizeSettings(shop.settings);
+  const ids=(b.workerIds||[]).map(Number);
+  if(ids.length!==st.slots)throw `Kunlik ish o'rinlari ${st.slots} ta: aynan ${st.slots} nafar doimiy ishchi belgilang`;
+  const id=+path.split('/')[1],item=shop.production.find(x=>x.id===id);
+  if(item){
+   const yonIds=(b.yonlanmaIds||[]).map(Number);
+   if(yonIds.length>st.yonlanmaCount)throw `Sozlamada maksimal ${st.yonlanmaCount} ta yonlanma ishchi belgilangan`;
+   const needYon=Math.min(st.yonlanmaCount,shop.workers.filter(w=>w.kind==='yonlanma'&&w.active).length);
+   if(yonIds.length<needYon)throw `Sozlamada ${st.yonlanmaCount} ta yonlanma ishchi belgilangan: kamida ${needYon} ta yonlanma ishchi tanlang (hozir ${yonIds.length} ta)`;
+   const selectedYon=applyYonPays(shop.workers.filter(w=>w.kind==='yonlanma'&&yonIds.includes(Number(w.id))),b.yonlanmaPays);
+   const ownerPay=b.yonlanmaOwnerPay!==undefined?clampOwnerPay(b.yonlanmaOwnerPay):(item.yonlanmaOwnerPay!==undefined?item.yonlanmaOwnerPay:st.yonlanmaOwnerPay);
+   const n=ids.length;
+   item.date=b.date;item.count=+b.count||0;item.total=item.count*st.rate;
+   const split=calcYonlanmaSplit(selectedYon,n,ownerPay);
+   item.yonlanmaIds=selectedYon.map(y=>y.id);
+   item.yonlanmaTotal=split.totalPay;
+   item.yonlanmaOwnerPay=ownerPay;
+   item.yonlanmaPays=Object.fromEntries(selectedYon.map(y=>[y.id,y.dailyPay]));
+   item.yonlanmaOwnerShare=split.ownerShare;
+   item.yonlanmaWorkerDed=split.perWorkerDeduction;
+   item.yonlanmaNames=split.names;
+   item.per=Math.floor(item.total/n)-split.perWorkerDeduction;
+   item.ids=ids.join(',');item.names=shop.workers.filter(x=>ids.includes(x.id)).map(x=>formatFullName(x)).join(', ');
+   logAudit(d,'EDIT_PROD',`[${shop.name}] #${id}`);saveDb(d);
+  }
+  return{ok:1};
+ }
+ if(path.startsWith('production/')&&method==='DELETE'){const id=+path.split('/')[1];shop.production=shop.production.filter(x=>x.id!==id);logAudit(d,'DEL_PROD',`[${shop.name}] #${id}`);saveDb(d);return{ok:1}}
+ if(path==='payments'&&method==='GET'){const from=q.get('from'),to=q.get('to');return shop.payments.filter(x=>(!from||x.date>=from)&&(!to||x.date<=to))}
+ if(path==='payments'&&method==='POST'){
+  const w=shop.workers.find(x=>x.id===+b.workerId),id=(shop.payments.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+  shop.payments.unshift({id,date:b.date||today(),workerId:+b.workerId,name:w?formatFullName(w):'',amount:+b.amount||0,note:b.note||''});
+  logAudit(d,'PAYMENT',`[${shop.name}] ${w?formatFullName(w):''}: ${fmtNum(b.amount)}`);saveDb(d);return{ok:1};
+ }
+ if(path==='summary'&&method==='GET'){
+  const from=q.get('from'),to=q.get('to');
+  return shop.workers.map(w=>{
+   const wFull=formatFullName(w),pIn=workerEntriesIn(shop.production,w).filter(x=>(!from||x.date>=from)&&(!to||x.date<=to));
+   const earned=pIn.reduce((a,x)=>a+x.per,0),allEarned=workerEntriesIn(shop.production,w).reduce((a,x)=>a+x.per,0);
+   const allPaid=shop.payments.filter(x=>x.workerId===w.id).reduce((a,x)=>a+x.amount,0),paid=shop.payments.filter(x=>x.workerId===w.id&&(!from||x.date>=from)&&(!to||x.date<=to)).reduce((a,x)=>a+x.amount,0);
+   return{id:w.id,name:wFull,kind:w.kind||'regular',dailyPay:Number(w.dailyPay)||0,days:pIn.length,earned,paid,balance:allEarned-allPaid};
+  });
+ }
+ if(path==='reports'&&method==='DELETE'){
+  const dates=[...shop.production.map(x=>x.date),...shop.payments.map(x=>x.date)].filter(Boolean).sort();
+  const from=dates[0]||today(),to=dates[dates.length-1]||today(),perWorker={},affectedWorkerIds=[];
+  shop.workers.forEach(w=>{
+   const wProd=workerEntriesIn(shop.production,w);
+   const wPay=shop.payments.filter(x=>x.workerId===w.id||normStr(x.name)===normStr(formatFullName(w)));
+   if(wProd.length||wPay.length){affectedWorkerIds.push(w.id);perWorker[String(w.id)]={prodItems:wProd.map(x=>({...x})),payItems:wPay.map(x=>({...x})),earned:wProd.reduce((a,x)=>a+(+x.per||0),0),paid:wPay.reduce((a,x)=>a+(+x.amount||0),0),daysCount:wProd.length}}
+  });
+  if(affectedWorkerIds.length){
+   const nid=(shop.reportNotices.reduce((a,x)=>Math.max(a,x.id),0)||0)+1;
+   shop.reportNotices.unshift({id:nid,createdAt:new Date().toISOString().replace('T',' ').slice(0,19),from,to,perWorker,pendingWorkers:affectedWorkerIds.slice(),keptBy:[],deletedBy:[]});
+  }
+  shop.production=[];shop.payments=[];logAudit(d,'CLEAR_REPORTS',`[${shop.name}] Davr: ${from} — ${to}`);saveDb(d);return{ok:1};
+ }
+ if(path==='audit'&&method==='GET')return d.audit;
+ if(path==='my'&&method==='GET'){
+  const t=today(),m0=t.slice(0,8)+'01';
+  const person=(d.persons||[]).find(p=>Number(p.id)===Number(U.personId||U.id)||String(p.username||'').toLowerCase()===String(U.username||'').toLowerCase())||{id:U.id,firstName:U.name,lastName:'',middleName:'',birthDay:0,birthYear:0,username:U.username};
+  const allMyShops=getWorkerShops(d,person);
+  const chosenShopData=allMyShops.find(ws=>Number(ws.shopId)===Number(SELECTED_SHOP_ID))||allMyShops[0]||{shopId:shop.id,shopName:shop.name,days:0,total:0,paid:0,owed:0,history:[],payments:[],notices:[]};
+  const mine=chosenShopData.history,total=chosenShopData.total,paid=chosenShopData.paid;
+  const sumAllTotal=allMyShops.reduce((a,x)=>a+x.total,0),sumAllPaid=allMyShops.reduce((a,x)=>a+x.paid,0);
+  return{person:{fullName:formatFullName(person),birthInfo:formatBirthDate(person),username:person.username},shops:allMyShops,shopId:chosenShopData.shopId,shopName:chosenShopData.shopName,today:mine.filter(x=>x.date===t).reduce((a,x)=>a+(+x.amount||0),0),yesterday:0,week:mine.reduce((a,x)=>a+(+x.amount||0),0),month:mine.filter(x=>x.date>=m0).reduce((a,x)=>a+(+x.amount||0),0),total,paid,owed:total-paid,allShopsTotal:sumAllTotal,allShopsPaid:sumAllPaid,allShopsOwed:sumAllTotal-sumAllPaid,history:mine,notices:chosenShopData.notices||[]};
+ }
+ if(path.startsWith('my/notices/')&&method==='POST'){
+  const nid=+path.split('/')[2],action=b&&b.action;
+  const person=(d.persons||[]).find(p=>Number(p.id)===Number(U.personId||U.id)||String(p.username||'').toLowerCase()===String(U.username||'').toLowerCase());
+  const targetShop=d.shops.find(s=>Number(s.id)===Number(b.shopId||SELECTED_SHOP_ID))||shop;
+  const wk=(targetShop.workers||[]).find(w=>person&&(Number(w.personId)===Number(person.id)||String(w.username)===String(person.username)));
+  const wid=wk?wk.id:U.id;
+  const n=(targetShop.reportNotices||[]).find(x=>x.id===nid);
+  if(n){n.keptBy=(n.keptBy||[]).filter(id=>id!==wid);n.deletedBy=(n.deletedBy||[]).filter(id=>id!==wid);if(action==='keep')n.keptBy.push(wid);else n.deletedBy.push(wid);saveDb(d)}
+  return{ok:1};
+ }
+ if(path==='rating'&&method==='GET'){
+  const t=today(),m0=t.slice(0,8)+'01';
+  return shop.workers.map(w=>{const mine=workerEntriesIn(shop.production,w);return{name:formatFullName(w),month:mine.filter(x=>x.date>=m0).reduce((a,x)=>a+x.per,0),total:mine.reduce((a,x)=>a+x.per,0)}}).sort((a,b)=>b.month-a.month);
+ }
+ return{};
+}
+
+/* Backend manzili. Bo'sh qoldirilsa (GitHub Pages) ma'lumotlar shu brauzerning localStorage xotirasida saqlanadi.
+   Alohida server ulansa: masalan const API_BASE='https://sizning-server.uz'; */
+const API_BASE='';
+
+async function api(p,m,b){
+ const sep=p.includes('?')?'&':'?';
+ const fullPath=p+(SELECTED_SHOP_ID&&!p.startsWith('login')&&!p.startsWith('shops')?`${sep}shopId=${SELECTED_SHOP_ID}`:'');
+ if(!API_BASE)return localApi(fullPath,m,b);
+ try{
+  const r=await fetch(API_BASE+'/api/'+fullPath,{method:m||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+T},body:b?JSON.stringify({...b,shopId:b.shopId||SELECTED_SHOP_ID}):undefined});
+  if(r.status===401&&T&&p!=='login'){out();throw 'Qayta kiring'}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw d.error||'Xatolik';
+  return d;
+ }catch(err){
+  if(err instanceof TypeError||(String(T||'').startsWith('local-'))){return localApi(fullPath,m,b)}
+  throw err;
+ }
+}
+
+const bal=n=>n<0?`<span class=err>Qarz: ${M(-n)}</span>`:M(n);
+const tb=(h,r)=>`<div class=tw><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const cards=a=>`<div class=grid>${a.map(x=>`<div class=card><span class=m>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+const chart=(id,type,l,d,t)=>window.Chart&&CH.push(new Chart($('#'+id),{type,data:{labels:l,datasets:[{label:t,data:d,backgroundColor:'#b5651d99',borderColor:'#b5651d',tension:.3}]},options:{plugins:{legend:{display:false}}}}));
+
+const MENU_META={
+ dash:{label:'Boshqaruv',icon:'📊',bg:'#7c83db'},
+ prod:{label:'Ishlab chiqarish',icon:'🪵',bg:'#b58938'},
+ workers:{label:'Ishchilar',icon:'👷',bg:'#7b61ff'},
+ adm:{label:'Adminlar',icon:'🛡️',bg:'#e65c2e'},
+ pay:{label:"To'lovlar",icon:'💳',bg:'#27a667'},
+ rep:{label:'Hisobotlar',icon:'📑',bg:'#e04f3e'},
+ rat:{label:'Reyting',icon:'🏆',bg:'#d9822b'},
+ shops:{label:'Sexlar',icon:'🏛️',bg:'#4a77d4'},
+ set:{label:'Sozlamalar',icon:'⚙️',bg:'#5f6c7b'},
+ aud:{label:'Audit',icon:'🕵️',bg:'#8e54e9'},
+ my:{label:'Mening hisobim',icon:'👤',bg:'#27a667'}
+};
+
+const ALL_ITEMS=[['dash','Boshqaruv'],['prod','Ishlab chiqarish'],['workers','Ishchilar'],['adm','Adminlar'],['pay',"To'lovlar"],['rep','Hisobotlar'],['rat','Reyting'],['shops','Sexlar'],['set','Sozlamalar'],['aud','Audit']];
+
+function getRoleMenu(user){
+ if(!user)return ALL_ITEMS;
+ if(user.role==='entrepreneur')return ALL_ITEMS;
+ if(user.role==='worker')return [['my','Mening hisobim']];
+ const allowed=new Set(getUserPerms(user));
+ return ALL_ITEMS.filter(([key])=>allowed.has(key));
+}
+
+const ROLE_LABELS={entrepreneur:'Tadbirkor',admin:'Admin',worker:'Ishchi'};
+
+function renderTgPermsEditor(selectedKeys){
+ const activeSet=new Set(normalizeAdminPerms(selectedKeys));
+ return `<div class="tg-perms">
+  <div class="tg-perms-hd">
+   <div>
+    <b style="font-size:14px">Admin imkoniyatlari (huquqlar)</b>
+    <div class="m" style="font-size:12px">Telegramdagi kabi kerakli huquqlarni yoqing yoki o'chiring</div>
+   </div>
+   <div class="row" style="gap:6px">
+    <button type="button" class="btn2" style="padding:5px 10px;font-size:12px" onclick="setAllAdminPerms(true)">Barchasini yoqish</button>
+    <button type="button" class="btn2" style="padding:5px 10px;font-size:12px" onclick="setAllAdminPerms(false)">Barchasini o'chirish</button>
+   </div>
+  </div>
+  <div class="tg-perms-list">
+   ${ADMIN_PERMS.map(p=>`<label class="tg-perm-row">
+    <span class="tg-perm-info">
+     <span class="tg-perm-title">${esc(p.title)}</span>
+     <span class="tg-perm-desc">${esc(p.desc)}</span>
+    </span>
+    <span class="tg-switch">
+     <input type="checkbox" name="aperm" value="${p.key}" ${activeSet.has(p.key)?'checked':''}>
+     <span class="tg-slider"></span>
+    </span>
+   </label>`).join('')}
+  </div>
+ </div>`;
+}
+
+function setAllAdminPerms(checked){
+ document.querySelectorAll('[name=aperm]').forEach(cb=>{cb.checked=checked});
+}
+function getCheckedAdminPerms(){
+ return [...document.querySelectorAll('[name=aperm]:checked')].map(cb=>cb.value);
+}
+
+function renderHemisMenuGrid(){
+ if(!U)return '';
+ const items=getRoleMenu(U).map(([key,lbl])=>{
+  const meta=MENU_META[key]||{label:lbl,icon:'📌',bg:'#b5651d'};
+  return `<button type="button" class="hemiss-tile" onclick="openSection('${key}')">
+   <span class="hemiss-ico" style="background:${meta.bg}">${meta.icon}</span>
+   <span class="hemiss-lbl">${esc(meta.label||lbl)}</span>
+  </button>`;
+ }).join('');
+ return `<div class="hemiss-card no">
+  <div class="hemiss-hd"><span>Bo'limlar menyusi</span><span class="m" style="font-weight:500;font-size:13px">${esc(ROLE_LABELS[U.role]||U.role)}</span></div>
+  <div class="hemiss-grid">${items}</div>
+ </div>`;
+}
+
+function openSection(v){
+ if(!canAccessView(v)){alert("Sizda bu bo'limga kirish huquqi yo'q");return}
+ MENU_OPEN=false;
+ go(v);
+ scrollTo(0,0);
+}
+
+function warnDefaultPw(){
+ try{
+  if(API_BASE||!U||U.role!=='entrepreneur')return '';
+  const a=loadDb().admins.find(x=>Number(x.id)===Number(U.id));
+  if(a&&String(a.password)==='admin')return `<div class="card notice-card no"><div class=auth-badge>⚠️ XAVFSIZLIK</div><p style="margin:0 0 10px">Standart parol o'zgartirilmagan. <b>Adminlar</b> bo'limida login va parolingizni almashtiring.</p><button type=button class=btn onclick="openSection('adm')">Parolni o'zgartirish</button></div>`;
+ }catch(_){}
+ return '';
+}
+function showMainMenuGrid(){
+ MENU_OPEN=true;
+ CH.forEach(c=>c.destroy());CH=[];
+ document.querySelectorAll('#side a').forEach(a=>a.classList.remove('on'));
+ $('#main').innerHTML=warnDefaultPw()+renderHemisMenuGrid();
+ scrollTo(0,0);
+}
+
+function out(){localStorage.removeItem('tk');localStorage.removeItem('u');T=U=null;boot()}
+function theme(){const d=document.documentElement.dataset.t==='dark'?'':'dark';document.documentElement.dataset.t=d;localStorage.th=d}
+
+function setLoginRole(role){
+ LOGIN_ROLE=role;
+ localStorage.ww_login_role=role;
+ document.querySelectorAll('.role-btn').forEach(b=>b.classList.toggle('on',b.dataset.role===role));
+ const createWrap=$('#nonWorkerCreateWrap');
+ const lu=$('#lu');
+ if(role==='worker'){
+  if(createWrap)createWrap.style.display='none';
+  if(lu){lu.value='';lu.placeholder='Ishchi logini (masalan: 100000001)';}
+  if($('#lp'))$('#lp').value='';
+  if($('#er'))$('#er').textContent='';
+ }else{
+  if(createWrap)createWrap.style.display='';
+  if(lu){lu.placeholder='Login kiriting';}
+ }
+}
+
+function renderShopPicker(containerSelector,filterValue='',onSelectFnName='switchActiveShop',customList=null){
+ const box=$(containerSelector);if(!box)return;
+ const q=String(filterValue||'').trim().toLowerCase(),src=customList||SLIST;
+ const list=src.filter(s=>!q||String(s.name||s.shopName||'').toLowerCase().includes(q));
+ if(!list.length){box.innerHTML=`<p class=m style="margin:8px">Bunday nomli sex topilmadi.</p>`;return}
+ box.innerHTML=list.map(s=>{
+  const sid=Number(s.id||s.shopId),sname=s.name||s.shopName,isSel=sid===Number(SELECTED_SHOP_ID);
+  const sub=s.days!==undefined
+   ?`Kunlar: ${s.days} · Topgan: ${M(s.total)} · Qoldiq: ${M(s.owed)}${isSel?' · Ko\'rilmoqda':''}`
+   :`${isSel?'Tanlangan':''}`;
+  return`<button type=button class="shop-item ${isSel?'active':''}" onclick="${onSelectFnName}(${sid})">
+   <span class=shop-left><span class=shop-ico>🏛</span><span><span class=shop-name>${esc(sname)}</span>${sub?`<br><span class=shop-sub>${sub}</span>`:''}</span></span>
+   <span class=shop-arr>›</span>
+  </button>`;
+ }).join('');
+}
+
+async function switchActiveShop(shopId){
+ if(U&&U.role==='admin'&&Number(shopId)!==Number(U.shopId)){
+  alert("Siz faqat o'zingiz tayinlangan sexga kira olasiz!");
+  return;
+ }
+ SELECTED_SHOP_ID=Number(shopId);localStorage.ww_shop_id=String(SELECTED_SHOP_ID);
+ const selShop=SLIST.find(s=>Number(s.id)===SELECTED_SHOP_ID);
+ if(U){U={...U,shopId:SELECTED_SHOP_ID,shopName:selShop?selShop.name:''};localStorage.u=JSON.stringify(U)}
+ if($('#sideShopInfo')&&selShop)$('#sideShopInfo').textContent=`Sex: ${selShop.name}`;
+ renderShopPicker('#sideShopList',$('#sideShopSearch')?$('#sideShopSearch').value:'','switchActiveShop',window._WK_SHOPS||null);
+ if(MENU_OPEN){showMainMenuGrid();return}
+ const activeNav=document.querySelector('#side a.on');
+ const curV=activeNav?activeNav.id.replace('m_',''):(CUR_VIEW||'dash');
+ await go(curV);
+}
+
+async function boot(){
+ document.documentElement.dataset.t=localStorage.th||'';
+ SLIST=await api('shops');
+ if(!SELECTED_SHOP_ID&&SLIST.length){SELECTED_SHOP_ID=Number(SLIST[0].id);localStorage.ww_shop_id=String(SELECTED_SHOP_ID)}
+ const curShop=SLIST.find(s=>Number(s.id)===Number(SELECTED_SHOP_ID))||SLIST[0];
+
+ if(!T||!U){
+  T=U=null;
+  $('#app').innerHTML=`<form id=login class=card onsubmit="login(event)">
+   <div class="login-brand">
+    <h1>🪵 WOODWORK PRO</h1>
+    <span class="login-sub">Kirish paneli</span>
+   </div>
+
+   <div class="role-box">
+    <div class="role-title">Kim bo'lib kirmoqchisiz?</div>
+    <div class="role-grid">
+     <button type=button class="role-btn ${LOGIN_ROLE==='entrepreneur'?'on':''}" data-role="entrepreneur" onclick="setLoginRole('entrepreneur')">Tadbirkor</button>
+     <button type=button class="role-btn ${LOGIN_ROLE==='admin'?'on':''}" data-role="admin" onclick="setLoginRole('admin')">Admin</button>
+     <button type=button class="role-btn ${LOGIN_ROLE==='worker'?'on':''}" data-role="worker" onclick="setLoginRole('worker')">Ishchi</button>
+    </div>
+   </div>
+
+   <label class="login-field">Login
+    <input id=lu value="" placeholder="Login kiriting" autocapitalize=off autocorrect=off spellcheck=false autocomplete=username required>
+   </label>
+
+   <label class="login-field">Parol
+    ${pwField(`id=lp placeholder="Parolni kiriting" autocomplete=current-password required`)}
+   </label>
+
+   <div class="login-actions">
+    <button class=btn>Kirish</button>
+    <button type=button class=btn2 onclick="clearLoginForm()">Tozalash</button>
+   </div>
+
+   <div id="nonWorkerCreateWrap">
+    <button type=button class=btn2 style="width:100%;border:1px solid var(--a);color:var(--a)" onclick="openCreateEntrepreneurShopModal()">+ Yangi tadbirkor: yangi sex yaratish</button>
+   </div>
+   <p id=er class=err style="margin:10px 0 0"></p>
+  </form>`;
+  setLoginRole(LOGIN_ROLE);
+  return;
+ }
+
+ let workerShopsList=null;
+ if(U&&U.role==='worker'){
+  const myInfo=await api('my');
+  if(myInfo&&Array.isArray(myInfo.shops)&&myInfo.shops.length){
+   workerShopsList=myInfo.shops;
+   if(!myInfo.shops.some(x=>Number(x.shopId)===Number(SELECTED_SHOP_ID))){
+    SELECTED_SHOP_ID=Number(myInfo.shops[0].shopId);
+    localStorage.ww_shop_id=String(SELECTED_SHOP_ID);
+   }
+  }
+ }
+ if(U&&U.role==='admin'&&U.shopId){
+  SELECTED_SHOP_ID=Number(U.shopId);
+  localStorage.ww_shop_id=String(SELECTED_SHOP_ID);
+ }
+ const activeShopObj=SLIST.find(s=>Number(s.id)===Number(SELECTED_SHOP_ID))||curShop;
+ const roleMenu=getRoleMenu(U);
+ const showSidebarPicker=U.role==='worker'&&workerShopsList&&workerShopsList.length>1;
+
+ $('#app').innerHTML=`<div id=side>
+  <h1>🪵 WOODWORK PRO</h1>
+  <div class=side-top>
+   <span class=u-info>${esc(U.name)} · ${esc(ROLE_LABELS[U.role]||U.role)}<br><b id=sideShopInfo style="color:var(--a)">Sex: ${esc(activeShopObj?activeShopObj.name:'')}</b></span>
+   <div class=u-acts><button type=button class=btn2 onclick=theme()>🌓</button><button type=button class=btn2 onclick=out()>Chiqish</button></div>
+  </div>
+  ${roleMenu.map(m=>`<a id=m_${m[0]} onclick="openSection('${m[0]}')">${m[1]}</a>`).join('')}
+  ${showSidebarPicker?`<div class="picker-box" style="margin-top:10px;padding:8px">
+   <div class="picker-top" style="margin-bottom:6px"><b style="font-size:12px">Ishlayotgan sexlaringiz</b></div>
+   <input type="text" id="sideShopSearch" class="picker-search" style="padding:6px 8px;font-size:12px" placeholder="Qidirish..." oninput="renderShopPicker('#sideShopList',this.value,'switchActiveShop','window._WK_SHOPS')">
+   <div id="sideShopList" class="shop-list" style="max-height:170px"></div>
+  </div>`:''}
+ </div><div id=main></div>`;
+ window._WK_SHOPS=workerShopsList;
+ if(showSidebarPicker)renderShopPicker('#sideShopList','','switchActiveShop',workerShopsList);
+ MENU_OPEN=true;
+ showMainMenuGrid();
+}
+
+async function login(e){
+ e.preventDefault();
+ const username=$('#lu').value.trim().toLowerCase(),password=$('#lp').value;
+ try{
+  const d=await api('login','POST',{username,password,shopId:SELECTED_SHOP_ID,role:LOGIN_ROLE});
+  T=d.token;U=d.user;
+  if(U&&U.shopId){SELECTED_SHOP_ID=Number(U.shopId);localStorage.ww_shop_id=String(SELECTED_SHOP_ID)}
+  localStorage.tk=T;localStorage.u=JSON.stringify(U);boot();
+ }catch(x){$('#er').textContent=x}
+}
+
+async function go(v){
+ if(!canAccessView(v)){
+  $('#main').innerHTML=`<div class="back-bar no"><button type="button" class="btn2" onclick="showMainMenuGrid()">← Bo'limlar menyusi</button></div><div class="card"><p class="err" style="margin:0">Sizda ushbu bo'limga kirish huquqi yo'q.</p></div>`;
+  return;
+ }
+ CUR_VIEW=v;
+ MENU_OPEN=false;
+ CH.forEach(c=>c.destroy());CH=[];
+ document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',a.id==='m_'+v));
+ const backBar=`<div class="back-bar no"><button type="button" class="btn2" onclick="showMainMenuGrid()">← Bo'limlar menyusi</button><span class="m">${esc((MENU_META[v]&&MENU_META[v].label)||v)}</span></div>`;
+ try{const h=await V[v]();$('#main').innerHTML=backBar+h.html;h.after&&h.after()}catch(x){$('#main').innerHTML=backBar+`<p class=err>${esc(x)}</p>`}
+}
+
+function workerRows(list){
+ return list.map(x=>{
+  const isYon=x.kind==='yonlanma';
+  const kindBadge=isYon
+   ?`<span class="badge-kind yon">Yonlanma (${M(x.dailyPay||150000)})</span>`
+   :`<span class="badge-kind">Doimiy</span>`;
+  return[
+   esc(formatFullName(x)),kindBadge,esc(formatBirthDate(x)),esc(x.username),x.active?'Faol':'Nofaol',
+   `<a style=cursor:pointer onclick=ew(${x.id})>Tahrirlash</a> · <a style=cursor:pointer onclick=showWkPw(${x.id})>Parolni ko'rish</a> · <a style=cursor:pointer onclick=regenWkPw(${x.id})>Yangi parol</a> · <a style=cursor:pointer onclick=tg(${x.id},${x.active?0:1})>${x.active?'Nofaol qilish':'Faollashtirish'}</a> · <a class=err style=cursor:pointer onclick=dw(${x.id})>O'chirish</a>`
+  ];
+ });
+}
+function showWkPw(id){const x=WL.find(w=>w.id===id);if(!x)return;showPwModal(formatFullName(x),[{label:'Login',val:x.username},{label:'Parol (Ism + 4 ta farqli raqam)',val:x.password}])}
+async function regenWkPw(id){const x=WL.find(w=>w.id===id);if(!x)return;try{const res=await api('workers/'+id,'PUT',{regenPassword:true});await go('workers');if(res&&res.password)showPwModal(`${formatFullName(x)} uchun yangi baza paroli`,res.password)}catch(e){alert(e)}}
+function filterWorkers(){
+ const q=($('#wq')?$('#wq').value:'').trim().toLowerCase();
+ const rows=WL.filter(x=>!q||String(formatFullName(x)).toLowerCase().includes(q)||String(x.username).toLowerCase().includes(q)||String(x.birthYear||'').includes(q)||(x.kind||'').includes(q));
+ $('#wt').innerHTML=tb(['F.I.O (Familiya Ism Ochestvasi)','Turi',"Tug'ilgan sana",'Login','Holat','Amallar'],workerRows(rows));
+}
+function renderRepWorkers(rows){return tb(['Ishchi','Kunlar','Hisoblangan','Berilgan','Qoldiq (jami)'],rows.map(x=>[`<span class=wk-link onclick="openWorkerDetail(${x.id})">${esc(x.name)}</span>`,x.days,M(x.earned),M(x.paid),bal(x.balance)]))}
+function filterRepWorkers(){const q=($('#rwq')?$('#rwq').value:'').trim().toLowerCase(),box=$('#rwt');if(!box)return;box.innerHTML=renderRepWorkers(RS.filter(x=>!q||String(x.name).toLowerCase().includes(q)))}
+function openWorkerDetail(wid){
+ const sumRow=RS.find(x=>x.id===wid);if(!sumRow)return;
+ const isYon=sumRow.kind==='yonlanma',worked=workerEntriesIn(RP,{id:wid,dailyPay:sumRow.dailyPay}),workedDates=new Set(worked.map(x=>x.date));
+ const allDates=[...new Set(RP.map(x=>x.date))].sort(),absentDates=isYon?[]:allDates.filter(d=>!workedDates.has(d));
+ const paidList=RPY.filter(x=>x.workerId===wid||normStr(x.name)===normStr(sumRow.name)),periodPaid=paidList.reduce((a,x)=>a+(+x.amount||0),0),owed=-sumRow.balance;
+ const balCard=owed>0?['Qarz (ortiqcha olgan)',`<span class=err>${M(owed)}</span>`]:['Olishi kerak',M(sumRow.balance)];
+ const o=document.createElement('div');o.className='ov';
+ o.innerHTML=`<div class="card modal-lg"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">${esc(sumRow.name)} — batafsil hisob</h3><button type="button" class="btn2" id="wcl">Yopish</button></div>${cards([['Tanlangan davrda topgan',M(sumRow.earned)],['Tanlangan davrda olgan',M(periodPaid)],['Jami berilgan',M(sumRow.paid)],balCard,['Ishlagan kunlar',`${worked.length} kun`],...(isYon?[]:[['Ishga chiqmagan kunlar',`${absentDates.length} kun`]])])}<div class=card><h3>Ishlagan kunlar (${worked.length} kun)</h3>${worked.length?tb(['Sana','Jami palka','Daromad'],worked.map(x=>[x.date,fmtNum(x.count),M(x.per)])):`<p class=m>Tanlangan davrda ishlagan kunlar yo'q.</p>`}</div>${isYon?'':`<div class=card><h3>Ishga chiqmagan kunlar (${absentDates.length} kun)</h3>${absentDates.length?`<div class=chips>${absentDates.map(d=>`<span class=chip>${d}</span>`).join('')}</div>`:`<p class=m>Tanlangan davrda ishga chiqmagan kunlar yo'q.</p>`}</div>`}<div class=card><h3>Olingan to'lovlar (${paidList.length} ta)</h3>${paidList.length?tb(['Sana','Summa','Izoh'],paidList.map(x=>[x.date,M(x.amount),esc(x.note||'')])):`<p class=m>Tanlangan davrda to'lovlar qayd etilmagan.</p>`}</div></div>`;
+ document.body.append(o);o.querySelector('#wcl').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
+}
+function filterPayWorkers(){
+ const q=($('#pwq')?$('#pwq').value:'').trim().toLowerCase(),sel=$('#pw');if(!sel)return;
+ const prev=+sel.value,list=WL.filter(x=>!q||String(formatFullName(x)).toLowerCase().includes(q)||String(x.username).toLowerCase().includes(q));
+ sel.innerHTML=list.length?list.map(x=>`<option value=${x.id}>${esc(formatFullName(x))}</option>`).join(''):`<option value="">Topilmadi</option>`;
+ if(list.some(x=>x.id===prev))sel.value=prev;
+}
+
+const V={
+async dash(){const t=today(),f=t.slice(0,8)+'01',[s,p]=await Promise.all([api(`summary?from=${f}&to=${t}`),api(`production?from=${f}&to=${t}`)]);const S=(a,k)=>a.reduce((x,y)=>x+y[k],0),r=p.slice().reverse();
+ return{html:`<h2>Boshqaruv (shu oy)</h2>`+cards([['Palka',fmtNum(S(p,'count'))+' dona'],['Ishlab chiqarish qiymati',M(S(p,'total'))],["Berilgan",M(S(s,'paid'))],["To'lanishi kerak",M(S(s.filter(x=>x.balance>0),'balance'))],['Ishchilar qarzi',M(-S(s.filter(x=>x.balance<0),'balance'))]])+`<div class=card><canvas id=c1></canvas></div><div class=card><canvas id=c2></canvas></div>`,
+ after(){chart('c1','line',r.map(x=>x.date.slice(5)),r.map(x=>x.count),'Palka');chart('c2','bar',s.map(x=>x.name),s.map(x=>x.earned),'Daromad')}}},
+async prod(){
+ const[rawS,w,l]=await Promise.all([api('settings'),api('workers'),api('production')]);
+ const s=normalizeSettings(rawS);
+ P=l;window.RATE=s.rate;window.SL=s.slots;window.YON_MAX=s.yonlanmaCount;
+ const regWorkers=w.filter(x=>x.active&&(x.kind||'regular')==='regular');
+ const yonWorkers=s.yonlanmaCount>0?w.filter(x=>x.active&&x.kind==='yonlanma'):[];
+ window.YON_WORKERS=yonWorkers;
+ const defPay=clampOwnerPay(s.yonlanmaOwnerPay);
+
+ return{html:`<h2>Ishlab chiqarish</h2><div class=card><form onsubmit=saveP(event)><input type=hidden id=eid><div class=row><label>Sana<input type=date id=pd value=${today()} max=${today()} required></label><label>Palka soni<input type=text inputmode=numeric id=pc placeholder="32 000" required oninput="bindFmt(this);pv()"></label><span>Narx: <b>${M(s.rate)}</b></span></div>
+ <p>Bugun ishlagan <b>${s.slots}</b> nafar doimiy ishchini belgilang (aynan ${s.slots} nafar bo'lishi shart):</p>
+ <div class=chk>${regWorkers.map(x=>`<label><input type=checkbox name=w value=${x.id} onchange=pv()>${esc(formatFullName(x))}</label>`).join('')}</div>
+ <div class="yon-box">
+  <div class="yon-hd">
+   <b>Yonlanma ishchilar (${s.yonlanmaCount} ta tanlash shart)</b>
+   <span class="m" style="font-size:12px">Yangi yonlanma ishchi qo'shish: <b>Ishchilar</b> bo'limida</span>
+  </div>
+  <div class="yon-ratio-bar">
+   <span class="m" style="font-size:12px">Har bir yonlanma ishchi uchun tadbirkor beradigan pul:</span>
+   <input type="text" inputmode="numeric" id="pyon_pay" value="${fmtNum(defPay)}" style="width:120px;padding:6px 8px" oninput="bindFmt(this);pv()">
+   <span class="m" style="font-size:12px">so'm (qolgani ishlagan doimiy ishchilarga teng bo'linadi)</span>
+  </div>
+  <div class=chk>${yonWorkers.length
+   ?yonWorkers.map(y=>`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);padding:6px 8px;border-radius:8px;border:1px solid var(--b)"><label style="padding:0;background:none"><input type=checkbox name=yon value=${y.id} onchange="pv()">${esc(formatFullName(y))}</label><span class="m" style="font-size:12px">bugungi haqi:</span><input type=text inputmode=numeric data-yonpay="${y.id}" value="${fmtNum(y.dailyPay||150000)}" style="width:110px;padding:6px 8px" oninput="bindFmt(this);pv()"><span class="m" style="font-size:12px">so'm</span></div>`).join('')
+   :`<span class="m" style="font-size:13px">Faol yonlanma ishchilar yo'q yoki sozlamada soni 0 ga qo'yilgan.</span>`}</div>
+ </div>
+ <p id=pv class=m></p><button class=btn>Saqlash</button> <button type=button class=btn2 onclick="go('prod')">Bekor</button><p id=er class=err></p></form></div>
+ <div class=card>${tb(['Sana','Palka','Qiymat','Yonlanma ishchilar','Har biriga','Ishchilar',''],l.map(x=>{
+  const yonInfo=x.yonlanmaTotal
+   ?`<span class=m title="${esc(x.yonlanmaNames||'')}">${esc(x.yonlanmaNames||'')}<br><small>Tadbirkor: ${M(x.yonlanmaOwnerShare||0)} · Ishchidan: -${M(x.yonlanmaWorkerDed||0)}</small></span>`
+   :`<span class=m>Yo'q</span>`;
+  return[x.date,fmtNum(x.count),M(x.total),yonInfo,M(x.per),esc(x.names),`<a class=m style=cursor:pointer onclick=ed(${x.id})>Tahrirlash</a>`+(U.role==='entrepreneur'||U.role==='admin'?` · <a class=err style=cursor:pointer onclick=del(${x.id})>O'chirish</a>`:'')];
+ }))}</div>`}},
+async workers(){
+ const w=await api('workers');
+ WL=w;
+ return{html:`<h2>Ishchilar</h2>
+ <div class=card>
+  <h3 id=wform_title style="margin:0 0 12px">Yangi ishchi qo'shish</h3>
+  <form class="wk-form-box" onsubmit=addW(event)>
+   <input type=hidden id=wid>
+   <input type=hidden id=wbd>
+   <input type=hidden id=wbm>
+   <input type=hidden id=wby>
+   <div class="wk-sec-title">Ishchi turi va shaxsiy ma'lumotlar</div>
+   <label class="wk-field">Ishchi turi
+    <select class="wk-input" id=wkind onchange="toggleWorkerKindFields()">
+     <option value="regular">Doimiy ishchi</option>
+     <option value="yonlanma">Yonlanma ishchi</option>
+    </select>
+   </label>
+   <div id="wyon_fields" style="display:none;flex-direction:column;gap:10px">
+    <label class="wk-field">Yonlanma ishchi standart kunlik haqi (so'm) — ishlab chiqarishda har kuni o'zgartirish mumkin
+     <input class="wk-input" type="text" inputmode="numeric" id=wpay value="150 000" oninput="bindFmt(this)">
+    </label>
+   </div>
+   <div class="wk-field"><input class="wk-input" id=wln placeholder="Familiyasi" required></div>
+   <div class="wk-field"><input class="wk-input" id=wfn placeholder="Ismi" required></div>
+   <div class="wk-field"><input class="wk-input" id=wmn placeholder="Otasining ismi" required></div>
+   <label class="wk-check-row"><input type=checkbox id=wno_mn onchange=toggleNoMiddleName()><span>Otasining ismi yo'q</span></label>
+   <div class="wk-dob-wrap unset" id=wdob_box onclick=openDobWheelPicker()>
+    <span class="wk-dob-lbl">Tug'ilgan sanasi</span>
+    <span id=wdob_txt>KK.OO.YYYY</span>
+    <span class="wk-dob-arr">⌄</span>
+   </div>
+   <div class="row" style="margin-top:4px">
+    <button class="btn" id=wb>Qo'shish</button>
+    <button type="button" class="btn2" onclick="go('workers')">Bekor</button>
+   </div>
+   <p id=wlogin_info class=m style="margin:2px 0 0">Doimiy ham, yonlanma ham qo'shilganda avtomatik <b>login</b> va <b>Ism + 4 ta farqli raqam</b> parol beriladi.</p>
+   <p id=er class=err style="margin:0"></p>
+  </form>
+ </div>
+ <div class=card><div class=row style="margin-bottom:12px"><label style="flex:1;min-width:200px">Ishchi qidirish<input id=wq placeholder="Familiya, ism, turi, tug'ilgan yil yoki login..." oninput=filterWorkers()></label><button type=button class=btn onclick=filterWorkers()>Qidirish</button><button type=button class=btn2 onclick="$('#wq').value='';filterWorkers()">Tozalash</button></div><div id=wt>${tb(['F.I.O (Familiya Ism Ochestvasi)','Turi',"Tug'ilgan sana",'Login','Holat','Amallar'],workerRows(w))}</div></div>`}},
+async pay(){const[w,l,s]=await Promise.all([api('workers'),api('payments'),api('summary')]);WL=w;
+ return{html:`<h2>To'lovlar</h2><div class=card><form class=row onsubmit=addP(event)><label>Ishchi qidirish<input id=pwq placeholder="Ism yoki login..." oninput=filterPayWorkers()></label><label>Ishchi<select id=pw required>${w.map(x=>`<option value=${x.id}>${esc(formatFullName(x))}</option>`).join('')}</select></label><label>Summa<input type=text inputmode=numeric id=pa placeholder="1 000 000" required oninput="bindFmt(this)"></label><label>Sana<input id=pdt type=date value=${today()}></label><label>Izoh<input id=pn></label><button class=btn>Berish</button></form><p id=er class=err></p></div>
+ <div class=card><h3>Qoldiqlar</h3>${tb(['Ishchi','Hisoblangan','Berilgan','Qoldiq'],s.map(x=>[esc(x.name),M(x.earned+0),M(x.paid),bal(x.balance)]))}</div>
+ <div class=card>${tb(['Sana','Ishchi','Summa','Izoh'],l.map(x=>[x.date,esc(x.name),M(x.amount),esc(x.note)]))}</div>`}},
+async rep(){const t=today(),f=window.RF||t.slice(0,8)+'01',e=window.RT||t,[s,p,py]=await Promise.all([api(`summary?from=${f}&to=${e}`),api(`production?from=${f}&to=${e}`),api(`payments?from=${f}&to=${e}`)]);RS=s;RP=p;RPY=py;const S=(a,k)=>a.reduce((x,y)=>x+y[k],0);
+ return{html:`<h2>Hisobotlar</h2><div class="card no"><div class=row><label>Dan<input type=date id=rf value=${f}></label><label>Gacha<input type=date id=rt value=${e}></label><button class=btn onclick=rp()>Ko'rsatish</button><button class=btn2 onclick="rp('d')">Bugun</button><button class=btn2 onclick="rp('w')">Hafta</button><button class=btn2 onclick="rp('m')">Oy</button><button class=btn2 onclick=csv()>Excel (CSV)</button><button class=btn2 onclick=print()>PDF</button><button class=btn2 style=color:#d33 onclick=clr()>Barcha hisobotlarni o'chirish</button></div></div>
+ ${cards([['Palka',fmtNum(S(p,'count'))],['Umumiy qiymat',M(S(p,'total'))],['Hisoblangan maosh',M(S(s,'earned'))],['Berilgan',M(S(s,'paid'))]])}
+ <div class=card><h3>Ishchilar (${f} — ${e})</h3><div class="row no" style="margin-bottom:12px"><label style="flex:1;min-width:180px">Ishchi qidirish<input id=rwq placeholder="Ism bo'yicha qidiring..." oninput=filterRepWorkers()></label><button type=button class=btn2 onclick="$('#rwq').value='';filterRepWorkers()">Tozalash</button></div><p class="m no" style="margin-top:0">Batafsil ko'rish uchun ishchi ismini bosing.</p><div id=rwt>${renderRepWorkers(s)}</div></div>
+ <div class=card><h3>Kunlik hisobot</h3>${tb(['Sana','Palka','Qiymat','Yonlanma (Tadbirkor / Ishchi)','Har biriga','Ishchilar'],p.map(x=>[x.date,fmtNum(x.count),M(x.total),x.yonlanmaTotal?`${M(x.yonlanmaOwnerShare||0)} / -${M(x.yonlanmaWorkerDed||0)}`:`<span class=m>0</span>`,M(x.per),esc(x.names)]))}</div>`}},
+async shops(){
+ SLIST=await api('shops');
+ const cur=SLIST.find(s=>Number(s.id)===Number(SELECTED_SHOP_ID))||SLIST[0];
+ if(U&&U.role==='admin'){
+  return{
+   html:`<h2>Sex ma'lumotlari</h2>
+   <div class=card>
+    <p class=m style="margin:0 0 8px">Siz tayinlangan admin sifatida faqat o'zingizga biriktirilgan sex ma'lumotlarini ko'ra olasiz:</p>
+    <div id=shopsPagePicker></div>
+   </div>`,
+   after(){renderShopPicker('#shopsPagePicker','','switchActiveShop')}
+  };
+ }
+ return{
+  html:`<h2>Sexlar</h2>
+  <div class=card>
+   <h3>Sex nomini tahrirlash (boshqa sexlar bilan bir xil bo'lmaydi)</h3>
+   <form class=row onsubmit=renameCurrentShop(event)>
+    <label style="flex:1;min-width:220px">Sex nomi<input id=shopEditName value="${esc(cur?cur.name:'')}" required></label>
+    <button class=btn>Nomni saqlash</button>
+   </form>
+   <p id=shopEditErr class=err></p>
+  </div>
+  <div class=card>
+   <h3>Yangi sex yaratish</h3>
+   <form class=row onsubmit=addNewShop(event)>
+    <label>Yangi sex nomi<input id=newShopName placeholder="Masalan: Fayz Mebel Sexi" required></label>
+    <label>1 palka narxi<input id=newShopRate type=number min=1 value=5000></label>
+    <label>Kunlik o'rinlar<input id=newShopSlots type=number min=1 value=4></label>
+    <button class=btn>Sex yaratish</button>
+   </form>
+   <p id=newShopErr class=err></p>
+  </div>
+  <div class=card><h3>Sexni tanlang</h3><div id=shopsPagePicker></div></div>`,
+  after(){renderShopPicker('#shopsPagePicker','','switchActiveShop')}
+ };
+},
+async set(){
+ const[rawS,shops]=await Promise.all([api('settings'),api('shops')]);
+ const s=normalizeSettings(rawS);
+ SLIST=shops;
+ const cur=shops.find(x=>Number(x.id)===Number(SELECTED_SHOP_ID))||shops[0];
+ return{html:`<h2>Sozlamalar</h2><div class=card><form class=row onsubmit=sv(event)>
+  <label>Sex nomi (unikal)<input id=sname value="${esc(cur?cur.name:'')}" required></label>
+  <label>1 palka narxi (so'm)<input id=sr type=number min=1 value=${s.rate}></label>
+  <label>Kunlik ishchi o'rinlari<input id=ss type=number min=1 value=${s.slots}></label>
+  <label>Yonlanma ishchilar soni (ishlab chiqarishda shuncha yonlanma ishchi tanlanishi shart)<input id=syon_cnt type=number min=0 max=20 value=${s.yonlanmaCount}></label>
+  <label>Tadbirkor beradigan pul (har bir yonlanma ishchi uchun, so'm)<input id=syon_pay type=text inputmode="numeric" value="${fmtNum(s.yonlanmaOwnerPay)}" oninput="bindFmt(this)"></label>
+  <button class=btn>Saqlash</button>
+  <p id=er class=err style="width:100%"></p>
+  <p class=m style="width:100%">Yonlanma ishchilar ro'yxati va ularning login/paroli <b>Ishchilar</b> bo'limida yuritiladi. Masalan: yonlanma ishchi haqi 150 000, tadbirkor puli 50 000 bo'lsa, qolgan 100 000 ni o'sha kuni ishlagan doimiy ishchilar teng bo'lib qoplaydi.</p>
+ </form></div>`};
+},
+async adm(){
+ if(U.role!=='entrepreneur')throw "Bu bo'lim faqat tadbirkor uchun";
+ const[a,myShops]=await Promise.all([api('admins'),api('shops')]);
+ AL=a;SLIST=myShops;
+ const me=a.find(x=>x.id===U.id);
+ const permMap=new Map(ADMIN_PERMS.map(p=>[p.key,p.title.split(' ')[0]]));
+ const shopMap=new Map(myShops.map(s=>[Number(s.id),s.name]));
+ const defShopId=Number(SELECTED_SHOP_ID||(myShops[0]&&myShops[0].id)||1);
+ return{html:`<h2>Adminlar</h2>
+ <div class=card><h3>Mening login va parolim</h3><form class=row onsubmit=saveMyCreds(event)><label>Ism<input id=mn value="${esc(me?me.name:U.name)}" required></label><label>Yangi login<input id=mu value="${esc(me?me.username:U.username)}" autocapitalize=off required></label><label>Yangi parol${pwField('id=mp minlength=4 placeholder="Bo\'sh = o\'zgarmaydi"')}</label><button class=btn>Yangilash</button></form><p id=mer class=err></p></div>
+ <div class=card>
+  <h3 id=aform_title>Yangi admin qo'shish</h3>
+  <form onsubmit=saveA(event)>
+   <input type=hidden id=aid>
+   <div class=row style="margin-bottom:10px">
+    <label style="flex:1;min-width:170px">Ism<input id=an placeholder="Masalan: Sardor Admin" required></label>
+    <label style="flex:1;min-width:170px">Login<input id=au placeholder="Masalan: sardor_adm" autocapitalize=off required></label>
+    <label style="flex:1;min-width:180px">Parol${pwField('id=ap minlength=4 placeholder="Kamida 4 belgi" required')}</label>
+    <label id=ashop_wrap style="flex:1;min-width:180px">Biriktiriladigan sex<select id=ashop>${myShops.map(s=>`<option value=${s.id} ${Number(s.id)===defShopId?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+   </div>
+   ${renderTgPermsEditor(DEFAULT_ADMIN_PERMS)}
+   <div class=row style="margin-top:12px">
+    <button class=btn id=ab>Admin qo'shish</button>
+    <button type=button class=btn2 onclick="go('adm')">Bekor qilish</button>
+   </div>
+   <p id=er class=err></p>
+  </form>
+ </div>
+ <div class=card>${tb(['Ism','Login','Rol','Biriktirilgan sex','Imkoniyatlar','Holat','Amallar'],a.map(x=>{
+  const isSelf=x.id===U.id,creatorId=x.createdBy!==undefined&&x.createdBy!==null?+x.createdBy:1,canDelete=!isSelf&&creatorId===+U.id;
+  const pTags=x.role==='entrepreneur'
+   ?`<span class=perm-tag>Barcha huquqlar</span>`
+   :normalizeAdminPerms(x.permissions).map(k=>`<span class=perm-tag>${esc(permMap.get(k)||k)}</span>`).join('');
+  const shopLabel=x.role==='entrepreneur'
+   ?`Barcha sexlaringiz (${myShops.length} ta)`
+   :esc(shopMap.get(Number(x.shopId))||`Sex #${x.shopId}`);
+  const actions=[
+   `<a style=cursor:pointer onclick=ea(${x.id})>Tahrirlash</a>`,
+   isSelf?`<span class=m>(siz)</span>`:`<a style=cursor:pointer onclick=ta(${x.id},${x.active?0:1})>${x.active?'Nofaol qilish':'Faollashtirish'}</a>`,
+   canDelete?`<a class=err style=cursor:pointer onclick="delAdm(${x.id},'${esc(x.username).replace(/['\\]/g,'')}')">O'chirish</a>`:''
+  ].filter(Boolean).join(' · ');
+  return[esc(x.name),esc(x.username),esc(ROLE_LABELS[x.role]||x.role),shopLabel,`<div class=perm-tags>${pTags}</div>`,x.active?'Faol':'Nofaol',actions];
+ }))}</div>`};
+},
+async aud(){const a=await api('audit');return{html:`<h2>Audit</h2><div class=card>${tb(['Vaqt (UTC)','Kim','Amal','Tafsilot'],a.map(x=>[x.ts,esc(x.user),esc(x.action),esc(x.detail)]))}</div>`}},
+async my(){
+ const d=await api('my'),allShops=Array.isArray(d.shops)?d.shops:[],notices=Array.isArray(d.notices)?d.notices:[];
+ const noticeHtml=notices.map(n=>`<div class="card notice-card"><div class=auth-badge>🔔 HISOBOT O'CHIRILISHI BO'YICHA BILDIRISHNOMA (${esc(d.shopName||'')})</div><h3 style="margin:0 0 6px">${esc(n.from)} dan ${esc(n.to)} gacha hisobotlar o'chirildi</h3><p class=m style="margin:0 0 10px">Admin tomonidan hisobotlar tozalandi (vaqt: ${esc(n.createdAt||'')}). Ushbu davrdagi hisobingiz: <b>${n.daysCount} kun</b>, topilgan <b>${M(n.earned)}</b>, olingan <b>${M(n.paid)}</b>. <b>Sizdan ham o'chirilsinmi?</b></p><div class=row><button type=button class=btn onclick="resolveReportNotice(${n.id},'delete',${d.shopId})">Ha, o'chirilsin</button><button type=button class=btn2 onclick="resolveReportNotice(${n.id},'keep',${d.shopId})">Yo'q, o'chirilmasin</button></div></div>`).join('');
+ const shopsOverviewHtml=`<div class=card><h3>Siz ishlayotgan barcha sexlar (${allShops.length} ta sex)</h3>${tb(['Sex nomi','Ishlagan kunlar','Jami topgan','Olgan',"Olishi kerak / Qarz",'Amal'],allShops.map(ws=>[`<b>${esc(ws.shopName)}</b>`,`${ws.days} kun`,M(ws.total),M(ws.paid),ws.owed<0?`<span class=err>Qarz: ${M(-ws.owed)}</span>`:M(ws.owed),`<button type=button class="${Number(ws.shopId)===Number(d.shopId)?'btn':'btn2'}" onclick="switchActiveShop(${ws.shopId})">${Number(ws.shopId)===Number(d.shopId)?"Ko'rilmoqda":"Sexni ko'rish"}</button>`]))}</div>`;
+ return{html:`<h2>Mening hisobim — ${esc(d.shopName||'')}</h2><p class=m style="margin-top:-6px">Ishchi: <b>${esc(d.person?d.person.fullName:U.name)}</b> ${d.person&&d.person.birthInfo?`· Tug'ilgan: <b>${esc(d.person.birthInfo)}</b>`:''}</p>${noticeHtml}${shopsOverviewHtml}<h3>Tanlangan sex (${esc(d.shopName||'')}) bo'yicha hisob</h3>`+cards([['Bugun',M(d.today)],['Kecha',M(d.yesterday)],['Shu hafta',M(d.week)],['Shu oy',M(d.month)],['Jami topgan (shu sex)',M(d.total)],['Olgan (shu sex)',M(d.paid)],d.owed<0?['Qarz (shu sex)',`<span class=err>${M(-d.owed)}</span>`]:['Olishi kerak (shu sex)',M(d.owed)],['Barcha sexlar jami',M(d.allShopsTotal)]])+`<div class=card><h3>Ishlagan kunlar (${esc(d.shopName||'')})</h3>${tb(['Sana','Jami palka','Daromad'],d.history.map(x=>[x.date,fmtNum(x.count),M(x.amount)]))}</div>`};
+},
+async rat(){if(U.role==='worker')throw "Bu bo'lim faqat rahbariyat uchun";const r=await api('rating');return{html:`<h2>Reyting (shu oy)</h2><div class=card>${tb(['#','Ishchi','Shu oy','Jami'],r.map((x,i)=>[i+1,esc(x.name),M(x.month),M(x.total)]))}</div>`}}};
+
+async function renameCurrentShop(e){e.preventDefault();try{await api('shops/'+SELECTED_SHOP_ID,'PUT',{name:$('#shopEditName').value});SLIST=await api('shops');await boot()}catch(x){$('#shopEditErr').textContent=x}}
+async function addNewShop(e){e.preventDefault();try{const res=await api('shops','POST',{name:$('#newShopName').value,rate:+$('#newShopRate').value,slots:+$('#newShopSlots').value});if(res&&res.id){SELECTED_SHOP_ID=Number(res.id);localStorage.ww_shop_id=String(SELECTED_SHOP_ID)}await boot()}catch(x){$('#newShopErr').textContent=x}}
+async function resolveReportNotice(nid,action,shopId){try{await api(`my/notices/${nid}`,'POST',{action,shopId});await go('my')}catch(e){alert(e)}}
+async function saveMyCreds(e){e.preventDefault();const b={name:$('#mn').value,username:$('#mu').value};if($('#mp').value)b.password=$('#mp').value;try{await api('admins/'+U.id,'PUT',b);U={...U,name:b.name,username:String(b.username).trim().toLowerCase()};localStorage.u=JSON.stringify(U);go('adm')}catch(x){$('#mer').textContent=x}}
+async function saveA(e){
+ e.preventDefault();
+ const id=$('#aid').value;
+ const perms=getCheckedAdminPerms();
+ const shopId=$('#ashop')?+$('#ashop').value:SELECTED_SHOP_ID;
+ const b={name:$('#an').value,username:$('#au').value,role:'admin',shopId,permissions:perms};
+ if($('#ap').value||!id)b.password=$('#ap').value;
+ try{
+  await api('admins'+(id?'/'+id:''),id?'PUT':'POST',b);
+  if(id&&+id===U.id){U={...U,name:b.name,username:String(b.username).trim().toLowerCase(),shopId,permissions:perms};localStorage.u=JSON.stringify(U)}
+  go('adm');
+ }catch(x){$('#er').textContent=x}
+}
+function ea(id){
+ const x=AL.find(a=>a.id===id);if(!x)return;
+ $('#aid').value=id;
+ $('#an').value=x.name;
+ $('#au').value=x.username;
+ $('#ap').value='';
+ $('#ap').required=false;
+ $('#ap').placeholder="Bo'sh = o'zgarmaydi";
+ if($('#ashop')&&x.shopId)$('#ashop').value=String(x.shopId);
+ if($('#aform_title'))$('#aform_title').textContent=`Adminni tahrirlash: ${x.name}`;
+ $('#ab').textContent='Saqlash';
+ const activeSet=new Set(normalizeAdminPerms(x.permissions));
+ document.querySelectorAll('[name=aperm]').forEach(cb=>{cb.checked=activeSet.has(cb.value)});
+ scrollTo(0,0);
+}
+async function delAdm(id,uname){const c=await verifyIdentity(`<b>"${esc(uname)}"</b> admin hisobini o'chirish uchun shaxsingizni tasdiqlang.`,"Tasdiqlash va o'chirish");if(!c)return;try{await api('admins/'+id,'DELETE',c);await go('adm')}catch(x){alert(x)}}
+async function ta(id,a){try{await api('admins/'+id,'PUT',{active:a});go('adm')}catch(x){alert(x)}}
+
+function pv(){
+ const c=parseNum($('#pc').value);
+ const n=document.querySelectorAll('[name=w]:checked').length;
+ const yonIds=[...document.querySelectorAll('[name=yon]:checked')].map(x=>Number(x.value));
+ const selectedYon=applyYonPays((window.YON_WORKERS||[]).filter(y=>yonIds.includes(Number(y.id))),getYonPays());
+ const ownerPay=parseNum($('#pyon_pay')&&$('#pyon_pay').value);
+ const split=calcYonlanmaSplit(selectedYon,n,ownerPay);
+ const grossPer=n?Math.floor(c*RATE/n):0;
+ const netPer=grossPer-split.perWorkerDeduction;
+ $('#pv').textContent=`Jami: ${M(c*RATE)} · Ishchilar: ${n}/${SL}`
+  +(n?` · Boshlang'ich ulush: ${M(grossPer)}`:'')
+  +(selectedYon.length?` · Yonlanma (${selectedYon.length}/${window.YON_MAX||3} ta): ${M(split.totalPay)} (Tadbirkor: ${M(split.ownerShare)}, doimiy ishchilarga: ${M(split.workersShare)} → har biridan -${M(split.perWorkerDeduction)})`+(n?` · Yakuniy: ${M(netPer)}`:''):'');
+}
+async function saveP(e){
+ e.preventDefault();const date=$('#pd').value,count=parseNum($('#pc').value),ids=[...document.querySelectorAll('[name=w]:checked')].map(x=>+x.value);
+ const yonlanmaIds=[...document.querySelectorAll('[name=yon]:checked')].map(x=>+x.value);
+ const yonlanmaOwnerPay=parseNum($('#pyon_pay')&&$('#pyon_pay').value);
+ const yonlanmaPays=getYonPays();
+ if(!date||date>today()){$('#er').textContent="Kelasi vaqtga ishlab chiqarish yozib bo'lmaydi";return}
+ if(!$('#pc').value.trim()){$('#er').textContent="Palka sonini kiriting";return}
+ if(ids.length!==window.SL){$('#er').textContent=`Kunlik ish o'rinlari ${window.SL} ta: aynan ${window.SL} nafar doimiy ishchi belgilang (hozir ${ids.length} ta)`;return}
+ if(yonlanmaIds.length>(window.YON_MAX||0)){$('#er').textContent=`Sozlamada maksimal ${window.YON_MAX||0} ta yonlanma ishchi belgilangan`;return}
+ const needYon=Math.min(window.YON_MAX||0,(window.YON_WORKERS||[]).length);
+ if(yonlanmaIds.length<needYon){$('#er').textContent=`Sozlamada ${window.YON_MAX} ta yonlanma ishchi belgilangan: yonlanma ishchini tanlang (hozir ${yonlanmaIds.length} ta, kerak: ${needYon} ta)`;return}
+ const id=$('#eid').value,b={date,count,workerIds:ids,yonlanmaIds,yonlanmaOwnerPay,yonlanmaPays};
+ try{await api('production'+(id?'/'+id:''),id?'PUT':'POST',b);go('prod')}catch(x){$('#er').textContent=x}
+}
+function ed(id){
+ const x=P.find(p=>p.id===id),ids=x.ids.split(','),yIds=(x.yonlanmaIds||[]).map(String);
+ $('#eid').value=id;$('#pd').value=x.date;$('#pc').value=fmtNum(x.count);
+ document.querySelectorAll('[name=w]').forEach(c=>c.checked=ids.includes(c.value));
+ document.querySelectorAll('[name=yon]').forEach(c=>c.checked=yIds.includes(c.value));
+ if($('#pyon_pay')&&x.yonlanmaOwnerPay!==undefined)$('#pyon_pay').value=fmtNum(x.yonlanmaOwnerPay);
+ document.querySelectorAll('[data-yonpay]').forEach(i=>{const v=x.yonlanmaPays&&x.yonlanmaPays[i.dataset.yonpay];if(v!==undefined)i.value=fmtNum(v)});
+ pv();scrollTo(0,0);
+}
+async function del(id){const x=P.find(p=>p.id===id);const c=await verifyIdentity(`<b>${esc(x?x.date:'#'+id)}</b> sanadagi ishlab chiqarish yozuvini o'chirish uchun shaxsingizni tasdiqlang.`,"Tasdiqlash va o'chirish");if(!c)return;try{await api('production/'+id,'DELETE',c);go('prod')}catch(e){alert(e)}}
+async function addW(e){
+ e.preventDefault();
+ const id=$('#wid').value;
+ const noMiddleName=$('#wno_mn')?$('#wno_mn').checked:false;
+ const kind=($('#wkind')?$('#wkind').value:'regular')||'regular';
+ const b={
+  kind,
+  dailyPay:kind==='yonlanma'?parseNum($('#wpay')&&$('#wpay').value)||150000:0,
+  firstName:$('#wfn').value,
+  lastName:$('#wln').value,
+  middleName:noMiddleName?'':$('#wmn').value,
+  noMiddleName,
+  birthDay:+$('#wbd').value,
+  birthMonth:+$('#wbm').value||1,
+  birthYear:+$('#wby').value
+ };
+ try{
+  const res=await api('workers'+(id?'/'+id:''),id?'PUT':'POST',b);await go('workers');
+  if(!id&&res&&res.username){
+   const kindTxt=res.kind==='yonlanma'?'Yonlanma ishchi':'Doimiy ishchi';
+   if(res.alreadyRegistered&&res.sameShop)showPwModal("Bu ishchi shu sexda allaqachon ro'yxatdan o'tgan",[{label:'Turi',val:kindTxt},{label:'Login',val:res.username},{label:'Avvalgi parol',val:res.password}],`<b>${esc(res.fullName)}</b> shu sex ro'yxatida bor.`);
+   else if(res.alreadyRegistered)showPwModal("Bu ishchi avval ro'yxatdan o'tgan!",[{label:'Turi',val:kindTxt},{label:'Oldingi Login',val:res.username},{label:'Oldingi Parol',val:res.password}],`Baza <b>${esc(res.fullName)}</b> ni avvalgi ro'yxatdan topdi va eski login-parolini chiqardi.`);
+   else showPwModal("Yangi ishchi ro'yxatga olindi",[{label:'Turi',val:kindTxt},{label:'Login',val:res.username},{label:'Parol (Ism + 4 ta farqli raqam)',val:res.password}],`<b>${esc(res.fullName)}</b> uchun yangi login va unikal parol yaratildi.`);
+  }
+ }catch(x){$('#er').textContent=x}
+}
+function ew(id){
+ const x=WL.find(w=>w.id===id);if(!x)return;
+ $('#wid').value=id;
+ if($('#wkind')){$('#wkind').value=x.kind==='yonlanma'?'yonlanma':'regular';toggleWorkerKindFields()}
+ if($('#wpay'))$('#wpay').value=fmtNum(x.dailyPay||150000);
+ $('#wln').value=x.lastName||'';
+ $('#wfn').value=x.firstName||'';
+ const hasNoMiddle=!String(x.middleName||'').trim();
+ if($('#wno_mn'))$('#wno_mn').checked=hasNoMiddle;
+ $('#wmn').value=hasNoMiddle?'':(x.middleName||'');
+ toggleNoMiddleName();
+ $('#wbd').value=x.birthDay||'';
+ $('#wbm').value=x.birthMonth||'';
+ $('#wby').value=x.birthYear||'';
+ syncDobDisplay();
+ if($('#wlogin_info'))$('#wlogin_info').textContent=`Login: ${x.username} · Parol: ${x.password}`;
+ if($('#wform_title'))$('#wform_title').textContent=`Ishchini tahrirlash: ${formatFullName(x)}`;
+ $('#wb').textContent='Saqlash';
+ scrollTo(0,0);
+}
+async function tg(id,a){await api('workers/'+id,'PUT',{active:a});go('workers')}
+async function addP(e){e.preventDefault();const amount=parseNum($('#pa').value);if(!$('#pw').value){$('#er').textContent="Ishchini tanlang";return}if(amount<1){$('#er').textContent="Summani kiriting";return}try{await api('payments','POST',{workerId:+$('#pw').value,amount,date:$('#pdt').value,note:$('#pn').value});go('pay')}catch(x){$('#er').textContent=x}}
+async function sv(e){
+ e.preventDefault();
+ const yonlanmaCount=Math.max(0,Math.min(20,Number($('#syon_cnt')&&$('#syon_cnt').value)||0));
+ const yonlanmaOwnerPay=parseNum($('#syon_pay')&&$('#syon_pay').value);
+ try{
+  await api('settings','PUT',{shopName:$('#sname').value,rate:+$('#sr').value,slots:+$('#ss').value,yonlanmaCount,yonlanmaOwnerPay});
+  SLIST=await api('shops');
+  if($('#sideShopInfo')){const cur=SLIST.find(x=>Number(x.id)===Number(SELECTED_SHOP_ID));if(cur)$('#sideShopInfo').textContent=`Sex: ${cur.name}`}
+  renderShopPicker('#sideShopList',$('#sideShopSearch')?$('#sideShopSearch').value:'','switchActiveShop');
+  alert('Saqlandi');
+ }catch(x){$('#er').textContent=x}
+}
+function rp(k){const t=today();if(!k){RF=$('#rf').value;RT=$('#rt').value}else if(k==='d')RF=RT=t;else if(k==='w'){const d=new Date(t+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-6);RF=d.toISOString().slice(0,10);RT=t}else{RF=t.slice(0,8)+'01';RT=t}go('rep')}
+function csvCell(v){
+ let t=String(v??'');
+ if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+ return '"'+t.replace(/"/g,'""')+'"';
+}
+async function csv(){
+ const f=$('#rf').value,e=$('#rt').value;
+ try{
+  if(API_BASE){
+   const r=await fetch(`${API_BASE}/api/report.csv?from=${f}&to=${e}&shopId=${SELECTED_SHOP_ID}`,{headers:{Authorization:'Bearer '+T}}),a=document.createElement('a');
+   a.href=URL.createObjectURL(await r.blob());a.download='hisobot.csv';a.click();return;
+  }
+  const [s,p]=await Promise.all([api(`summary?from=${f}&to=${e}`),api(`production?from=${f}&to=${e}`)]);
+  const rows=[['Ishchilar hisoboti',f,e],['Ishchi','Turi','Kunlar','Hisoblangan','Berilgan','Qoldiq'],...s.map(x=>[x.name,x.kind==='yonlanma'?'Yonlanma':'Doimiy',x.days,x.earned,x.paid,x.balance]),[],['Kunlik hisobot'],['Sana','Palka','Qiymat','Yonlanma: tadbirkor','Yonlanma: ishchidan','Har biriga','Ishchilar'],...p.map(x=>[x.date,x.count,x.total,x.yonlanmaOwnerShare||0,x.yonlanmaWorkerDed||0,x.per,x.names])];
+  const text='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  a.download=`hisobot_${f}_${e}.csv`;document.body.append(a);a.click();a.remove();
+ }catch(x){alert(x)}
+}
+async function dw(id){const x=WL.find(w=>w.id===id);const c=await verifyIdentity(`<b>${esc(formatFullName(x)||id)}</b> ushbu sexdan o'chiriladi. Davom etish uchun shaxsingizni tasdiqlang.`,"Tasdiqlash va o'chirish");if(!c)return;try{await api('workers/'+id,'DELETE',c);go('workers')}catch(e){alert(e)}}
+async function clr(){const c=await verifyIdentity("Barcha ishlab chiqarish yozuvlari, hisoblangan ish haqi va to'lovlar tarixi o'chadi. Bu amalni qaytarib bo'lmaydi. Davom etish uchun shaxsingizni tasdiqlang.","Tasdiqlash va tozalash");if(!c)return;try{await api('reports','DELETE',c);go('rep')}catch(e){alert(e)}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
+boot();
+</script><script>
+/* WOODWORK PRO: o'zgartirishlar. index.html ichida asosiy <script> dan keyin ulanadi. */
+
+/* 1. "Sexlar" bo'limini olib tashlash */
+[[ALL_ITEMS, x => x[0] === 'shops'], [ADMIN_PERMS, x => x.key === 'shops']].forEach(([list, match]) => {
+  const i = list.findIndex(match);
+  if (i > -1) list.splice(i, 1);
+});
+
+function contactsHtml(space) {
+  const link = 'flex:1;text-align:center;text-decoration:none';
+  return `
+    <div id=contacts style="max-width:440px;${space}">
+      <p style="text-align:center;color:var(--m);margin:0 0 10px">Administrator bilan bog‘lanish</p>
+      <div style="display:flex;gap:10px">
+        <a class=btn2 style="${link}" href="https://t.me/abdusalom_ibrohimov" target="_blank" rel="noopener">✈️ Telegram</a>
+        <a class=btn2 style="${link}" href="tel:+998502227006">📞 Telefon</a>
+      </div>
+    </div>`;
+}
+
+/* Qizil "Chiqish" tugmasi (tepadagi o'rniga) */
+const logoutHtml = '<button type=button class=btn2 onclick="out()" style="display:block;width:100%;max-width:440px;margin-bottom:16px;color:#e5484d">Chiqish</button>';
+const oldMenu = showMainMenuGrid;
+showMainMenuGrid = function () {
+  oldMenu();
+  /* Sozlamalarga kira olmaydiganlar (ishchi, ayrim adminlar) menyudan chiqadi */
+  if (!canAccessView('set')) $('#main').insertAdjacentHTML('beforeend', logoutHtml);
+};
+
+/* 2. Sozlamalar: qavs ichidagi yozuv va pastdagi izohni o'chirish */
+const oldSettingsView = V.set;
+V.set = async () => {
+  const view = await oldSettingsView();
+  const t = document.createElement('template');
+  t.innerHTML = view.html;
+  const count = t.content.querySelector('#syon_cnt');
+  if (count) count.parentElement.firstChild.textContent = 'Yonlanma ishchilar soni';
+  t.content.querySelectorAll('p.m').forEach(p => p.remove());
+  return { ...view, html: t.innerHTML + contactsHtml('margin-bottom:16px') + logoutHtml };
+};
+
+/* Yonlanma ishchilar soni 0 bo'lsa, ishlab chiqarishda ular haqida hech narsa ko'rinmaydi */
+const oldProdView = V.prod;
+V.prod = async () => {
+  const view = await oldProdView();
+  if (window.YON_MAX) return view;
+  const t = document.createElement('template');
+  t.innerHTML = view.html;
+  const box = t.content.querySelector('.yon-box');
+  if (box) box.hidden = true;
+  t.content.querySelectorAll('table tr').forEach(row => row.children[3]?.remove());
+  return { ...view, html: t.innerHTML };
+};
+
+/* 3. Kirish oynasi: "yangi sex" tugmasini o'chirish, aloqa tugmalarini qo'shish */
+const oldBoot = boot;
+boot = async function () {
+  if (history.state && history.state.v) history.replaceState(null, '');
+  /* Administrator o'chirgan yoki bloklagan hisob tizimdan chiqariladi */
+  if (U) {
+    const d = loadDb();
+    const ok = U.role === 'worker' ? d.persons.some(x => x.id === U.id) : d.admins.some(x => x.id === U.id && x.active);
+    if (!ok) { localStorage.removeItem('tk'); localStorage.removeItem('u'); T = U = null; }
+  }
+  await oldBoot();
+  document.querySelector('#side [onclick="out()"]')?.remove();
+  if (!$('#login')) return;
+  $('#nonWorkerCreateWrap')?.remove();
+  if ($('#contacts')) return;
+  $('#app').insertAdjacentHTML('beforeend', contactsHtml('margin:0 auto 28px;padding:0 20px'));
+};
+
+/* 4. Har bir rol faqat o'z bo'limidan kiradi */
+const oldLocalApi = localApi;
+localApi = function (p, m, b) {
+  /* Bir sexda bir kunga faqat bitta ishlab chiqarish yozuvi */
+  const [path, qs] = p.split('?');
+  const method = String(m || 'GET').toUpperCase();
+  if ((method === 'POST' && path === 'production') || (method === 'PUT' && path.startsWith('production/'))) {
+    const shop = getActiveShop(loadDb(), new URLSearchParams(qs || '').get('shopId') || b.shopId);
+    const ownId = method === 'PUT' ? Number(path.split('/')[1]) : null;
+    if (shop.production.some(x => x.date === b.date && x.id !== ownId)) {
+      throw `${b.date} sanasi uchun ish allaqachon saqlangan! O'zgartirish kerak bo'lsa, jadvaldan «Tahrirlash»ni bosing.`;
+    }
+  }
+  if (p.split('?')[0] === 'login') {
+    const role = b.role || LOGIN_ROLE;
+    if (role !== 'worker') {
+      const u = String(b.username || '').trim().toLowerCase();
+      const pw = String(b.password || '').trim();
+      b = { ...b, password: pw };
+      const account = loadDb().admins.find(x => x.username.toLowerCase() === u);
+      if (!account) throw "Bu login shu brauzerda topilmadi. Administrator paneli ochilgan brauzerdan kiring.";
+      if (!account.active) throw "Bu hisob bloklangan. Administrator bilan bog‘laning.";
+      const found = loadDb().admins.find(x =>
+        x.username.toLowerCase() === u && x.active && (x.password || u) === pw);
+      if (!found || (found.role || 'entrepreneur') !== role) throw "Login yoki parol noto'g'ri";
+    }
+  }
+  return oldLocalApi(p, m, b);
+};
+
+/* Parol o'zgargandan keyin eski admin/admin o'chirishni tasdiqlay olmasin */
+const oldCheckCreds = checkLocalCreds;
+checkLocalCreds = function (login, password) {
+  if (String(login).trim().toLowerCase() === 'admin' && password === 'admin') {
+    return loadDb().admins.some(a =>
+      a.username.toLowerCase() === 'admin' && a.active && (a.password || 'admin') === 'admin');
+  }
+  return oldCheckCreds(login, password);
+};
+
+/* 5. "Bo'limlar menyusi" tugmasi o'rniga qurilmaning "orqaga" tugmasi */
+const oldGo = go;
+go = async function (v) {
+  await oldGo(v);
+  document.querySelector('#main .back-bar')?.remove();
+};
+
+openSection = function (v) {
+  if (!canAccessView(v)) { alert("Sizda bu bo'limga kirish huquqi yo'q"); return; }
+  if (history.state && history.state.v) history.replaceState({ v }, '');
+  else history.pushState({ v }, '');
+  MENU_OPEN = false;
+  go(v);
+  scrollTo(0, 0);
+};
+
+addEventListener('popstate', e => {
+  const modal = [...document.querySelectorAll('.ov,.dob-ov')].pop();
+  if (modal) {                       /* avval ochiq oyna yopiladi */
+    modal.click();
+    history.pushState({ v: CUR_VIEW }, '');
+    return;
+  }
+  if (!U || !$('#main')) return;
+  if (e.state && e.state.v) go(e.state.v);
+  else showMainMenuGrid();
+});
+
+boot();
+</script>
+</body></html>

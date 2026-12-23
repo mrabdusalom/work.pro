@@ -1,0 +1,162 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WOODWORK PRO — Administrator</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f1ec;--c:#fff;--t:#2b2118;--a:#b5651d;--b:#e6dfd5}
+@media(prefers-color-scheme:dark){:root{--bg:#17130f;--c:#221c16;--t:#f1e8dc;--a:#e08a3c;--b:#34291f}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:14px;font:15px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+h2{color:var(--a)}details,.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:10px}summary{font-weight:600;cursor:pointer;padding:4px 0}
+label{display:block;font-size:13px;margin-top:8px}input,select{width:100%;padding:10px;border:1px solid var(--b);border-radius:9px;background:var(--bg);color:var(--t);font:inherit}
+button{padding:10px 14px;border:0;border-radius:9px;background:var(--a);color:#fff;font:inherit;font-weight:600;margin:10px 6px 0 0}button.red{background:#c0392b}.pw{display:flex;gap:8px}.pw button{margin:0;background:var(--b)}
+</style></head><body><div id="app"></div><script>
+const KEY='woodwork_pro_db_v5',app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=()=>JSON.parse(localStorage.getItem(KEY)||'null');
+const hash=s=>{let h=2166136261;for(const c of 'ww:'+s)h=Math.imul(h^c.charCodeAt(0),16777619);return String(h>>>0)};
+const nextId=a=>a.reduce((m,x)=>Math.max(m,x.id),0)+1;
+const val=(box,n)=>box.querySelector(`[name=${n}]`).value.trim();
+const field=(l,n,v,type='text')=>n==='pass'||n==='pw'
+ ?`<label>${l}</label><div class=pw><input name=${n} type=password value="${esc(v)}" autocapitalize=off><button type=button data-eye aria-label="Parolni ko'rsatish">👁</button></div>`
+ :`<label>${l}<input name=${n} type=${type} value="${esc(v)}" autocapitalize=off></label>`;
+const select=(l,n,opts,cur)=>`<label>${l}<select name=${n}>${opts.map(([v,t])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const btn=(act,id,text,cls='')=>`<button class="${cls}" data-act="${act}" data-id="${id}">${text}</button>`;
+let inside=false;
+const query={};
+
+function loginTaken(d,u,adminId,personId){
+ return d.admins.some(a=>a.id!==adminId&&a.username.toLowerCase()===u)||d.persons.some(p=>p.id!==personId&&String(p.username).toLowerCase()===u);
+}
+/* Sexi qolmagan hisoblar bloklanadi, aks holda ular begona sexni ko'rib qolishi mumkin */
+function fixAccounts(d){
+ d.admins.forEach(a=>{
+  if(a.role==='entrepreneur'){const own=d.shops.filter(s=>s.ownerId===a.id);if(!own.length)a.active=0;else if(!own.some(s=>s.id===a.shopId))a.shopId=own[0].id}
+  else{const s=d.shops.find(s=>s.id===a.shopId);if(!s)a.active=0;else a.createdBy=s.ownerId}
+ });
+}
+function save(d,action,detail){
+ fixAccounts(d);
+ d.audit.unshift({ts:new Date().toISOString().replace('T',' ').slice(0,19),user:'ADMINISTRATOR',action,detail});
+ localStorage.setItem(KEY,JSON.stringify(d));
+}
+
+function gate(){
+ const saved=localStorage.ww_super;
+ app.innerHTML=`<div class=card><h2>Administrator paneli</h2>${field(saved?'Parol':'Yangi administrator paroli (kamida 6 belgi)','pw','', 'password')}${btn('enter',0,'Kirish')}</div>`;
+}
+
+function render(){
+ const d=load();
+ if(!d){app.innerHTML='<div class=card>Baza topilmadi. Avval shu brauzerda <a href="./index.html">asosiy dasturni</a> oching.</div>';return}
+ const owners=d.admins.filter(a=>a.role==='entrepreneur').map(a=>[a.id,`${a.name} (${a.username})`]);
+ const staffCard=(a,sid)=>`<details data-key="a${sid}_${a.id}"><summary>${a.role==='admin'?'🛡️':'👔'} ${esc(a.name)}${a.active?'':' (bloklangan)'}</summary>
+   ${field('Ism','name',a.name)}${field('Login','login',a.username)}${field('Parol','pass',a.password)}
+   ${a.role==='admin'?select('Sex','shop',d.shops.map(s=>[s.id,s.name]),a.shopId):''}
+   ${select('Holat','active',[[1,'Faol'],[0,'Bloklangan']],a.active?1:0)}
+   ${btn('staff',a.id,'Saqlash')}${a.role==='admin'?btn('delStaff',a.id,"O'chirish",'red'):''}</details>`;
+ const staffList=s=>{
+  const owner=d.admins.find(a=>a.id===s.ownerId);
+  return `<h3>👔 Tadbirkor</h3>${owner?staffCard(owner,s.id):'<p>Tadbirkor yo‘q.</p>'}`;
+ };
+ const shops=d.shops.map(s=>{
+  const st=s.settings,sum=(a,k)=>a.reduce((x,y)=>x+(+y[k]||0),0).toLocaleString('ru-RU');
+  return `<details data-key="s${s.id}"><summary>🏭 ${esc(s.name)}</summary>
+   <details data-key="set${s.id}"><summary>⚙️ Sex sozlamalari</summary>
+   ${field('Sex nomi','name',s.name)}${field('1 palka narxi','rate',st.rate,'number')}${field("Kunlik o'rinlar",'slots',st.slots,'number')}
+   ${field('Yonlanma ishchilar soni','ycount',st.yonlanmaCount,'number')}${field('Tadbirkor beradigan pul','ypay',st.yonlanmaOwnerPay,'number')}
+   ${select('Tadbirkor','owner',owners,s.ownerId)}
+   ${btn('shop',s.id,'Saqlash')}${btn('open',s.id,"Sexga kirish")}${btn('delShop',s.id,"O'chirish",'red')}</details>
+   ${staffList(s)}</details>`}).join('');
+ const open=[...app.querySelectorAll('details[open]')].map(x=>x.dataset.key);
+ app.innerHTML=`<h2>Barcha sexlar (${d.shops.length})</h2>${shops}
+  <details data-key="new"><summary>➕ Yangi sex qo'shish</summary>
+   ${field('Sex nomi','name','')}${field('1 palka narxi','rate',5000,'number')}${field("Kunlik o'rinlar",'slots',4,'number')}
+   ${select('Tadbirkor','owner',[['new','Yangi tadbirkor'],...owners],'new')}
+   <p>Yangi tadbirkor bo'lsa, quyidagilarni to'ldiring:</p>${field('Ism','oname','')}${field('Login','login','')}${field('Parol','pass','')}
+   ${btn('add',0,"Qo'shish")}</details>
+  
+  <button data-act="exit">Chiqish</button>`;
+ app.querySelectorAll('[data-search]').forEach(filter);
+ open.forEach(k=>{const x=app.querySelector(`[data-key="${k}"]`);if(x)x.open=true});
+}
+
+function filter(input){
+ const box=input.closest('details'),q=input.value.trim().toLowerCase();let found=0;
+ box.querySelectorAll('.wk').forEach(w=>{w.hidden=!w.dataset.q.includes(q);if(!w.hidden)found++});
+ box.querySelector('.none').hidden=!q||found>0;
+}
+app.oninput=e=>{const i=e.target;if(i.dataset.search){query[i.dataset.search]=i.value;filter(i)}};
+app.onclick=e=>{
+ const eye=e.target.closest('[data-eye]');
+ if(eye){const i=eye.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';eye.textContent=show?'🙈':'👁';return}
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const act=b.dataset.act,id=+b.dataset.id,box=b.closest('details,.card');
+ if(act==='enter'){
+  const pw=val(box,'pw');
+  if(!localStorage.ww_super){if(pw.length<6)return alert('Kamida 6 belgi');localStorage.ww_super=hash(pw)}
+  else if(localStorage.ww_super!==hash(pw))return alert("Parol noto'g'ri");
+  inside=true;return render();
+ }
+ if(act==='exit'){inside=false;return gate()}
+ const d=load();
+ const fail=m=>alert(m);
+ const nameTaken=(n,skip)=>d.shops.some(s=>s.id!==skip&&s.name.trim().toLowerCase()===n.toLowerCase());
+ if(act==='add'){
+  const name=val(box,'name');if(!name||nameTaken(name,0))return fail('Sex nomi bo‘sh yoki band');
+  let owner=val(box,'owner');const sid=nextId(d.shops);
+  if(owner==='new'){
+   const u=val(box,'login').toLowerCase(),pw=val(box,'pass');
+   if(!u||pw.length<4||loginTaken(d,u))return fail('Login band yoki parol 4 belgidan qisqa');
+   owner=nextId(d.admins);
+   d.admins.push({id:owner,name:val(box,'oname')||name,username:u,password:pw,role:'entrepreneur',active:1,createdBy:null,shopId:sid,permissions:[]});
+  }else{owner=+owner;d.admins.find(a=>a.id===owner).active=1}
+  d.shops.push({id:sid,name,ownerId:owner,settings:{rate:+val(box,'rate')||5000,slots:+val(box,'slots')||4,yonlanmaCount:0,yonlanmaOwnerPay:50000},workers:[],production:[],payments:[],reportNotices:[]});
+  save(d,'ADD_SHOP',name);
+ }
+ if(act==='shop'){
+  const s=d.shops.find(x=>x.id===id),name=val(box,'name');if(!name||nameTaken(name,id))return fail('Sex nomi bo‘sh yoki band');
+  s.name=name;const newOwner=+val(box,'owner');if(newOwner!==s.ownerId){s.ownerId=newOwner;d.admins.find(a=>a.id===newOwner).active=1}
+  Object.assign(s.settings,{rate:+val(box,'rate')||s.settings.rate,slots:+val(box,'slots')||s.settings.slots,yonlanmaCount:Math.min(20,Math.max(0,+val(box,'ycount')||0)),yonlanmaOwnerPay:Math.max(0,+val(box,'ypay')||0)});
+  save(d,'EDIT_SHOP',name);
+ }
+ if(act==='delShop'){
+  if(d.shops.length<2)return fail("Oxirgi sexni o'chirib bo'lmaydi");
+  const s=d.shops.find(x=>x.id===id);if(!confirm(`"${s.name}" va uning barcha ma'lumotlari o'chirilsinmi?`))return;
+  d.shops=d.shops.filter(x=>x.id!==id);
+  d.admins=d.admins.filter(a=>a.role==='admin'?a.shopId!==id:a.id!==s.ownerId||d.shops.some(x=>x.ownerId===a.id));save(d,'DEL_SHOP',s.name);
+ }
+ if(act==='open'){
+  const s=d.shops.find(x=>x.id===id),a=d.admins.find(x=>x.id===s.ownerId&&x.active);
+  if(!a)return fail('Bu sex tadbirkori bloklangan');
+  localStorage.tk='local-token';localStorage.ww_shop_id=String(id);
+  localStorage.u=JSON.stringify({id:a.id,name:a.name,username:a.username,role:'entrepreneur',shopId:id,shopName:s.name});
+  location.href='./index.html';return;
+ }
+ if(act==='staff'){
+  const a=d.admins.find(x=>x.id===id),u=val(box,'login').toLowerCase(),pw=val(box,'pass');
+  if(!u||pw.length<4||loginTaken(d,u,id))return fail('Login band yoki parol 4 belgidan qisqa');
+  Object.assign(a,{name:val(box,'name'),username:u,password:pw,active:+val(box,'active')});
+  if(a.role==='admin')a.shopId=+val(box,'shop');
+  save(d,'EDIT_USER',u);
+ }
+ if(act==='delStaff'){
+  const a=d.admins.find(x=>x.id===id);
+  if(d.shops.some(s=>s.ownerId===id))return fail("Avval bu tadbirkorning sexlarini boshqasiga o'tkazing yoki o'chiring");
+  if(!confirm(a.username+" o'chirilsinmi?"))return;
+  d.admins=d.admins.filter(x=>x.id!==id);save(d,'DEL_USER',a.username);
+ }
+ if(act==='worker'){
+  const p=d.persons.find(x=>x.id===id),u=val(box,'login').toLowerCase(),pw=val(box,'pass');
+  if(!u||pw.length<4||loginTaken(d,u,undefined,id))return fail('Login band yoki parol 4 belgidan qisqa');
+  Object.assign(p,{firstName:val(box,'first'),lastName:val(box,'last'),middleName:val(box,'middle'),username:u,password:pw});
+  const name=[p.lastName,p.firstName,p.middleName].filter(Boolean).join(' ');
+  d.shops.forEach(s=>s.workers.forEach(w=>{if(w.personId===id)Object.assign(w,{firstName:p.firstName,lastName:p.lastName,middleName:p.middleName,username:u,password:pw,name,active:+val(box,'active')})}));
+  save(d,'EDIT_WORKER',name);
+ }
+ if(act==='delWorker'){
+  if(!confirm("Ishchi barcha sexlardan o'chirilsinmi?"))return;
+  d.persons=d.persons.filter(x=>x.id!==id);d.shops.forEach(s=>s.workers=s.workers.filter(w=>w.personId!==id));
+  save(d,'DEL_WORKER',String(id));
+ }
+ render();if(['shop','staff','worker','add'].includes(act))alert('Saqlandi');
+};
+addEventListener('storage',()=>{if(inside)render()});
+gate();
+</script></body></html>
